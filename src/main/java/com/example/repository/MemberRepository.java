@@ -76,7 +76,7 @@ public class MemberRepository {
                 throw new IllegalArgumentException("Member or session not found.");
             }
 
-            member.getSessions().add(clubSession);
+            member.sessions.add(clubSession);
             hibernateSession.getTransaction().commit();
         }
     }
@@ -143,7 +143,7 @@ public class MemberRepository {
 
             hibernateSession.persist(clubSession);
 
-            member.getSessions().add(clubSession);
+            member.sessions.add(clubSession);
 
             hibernateSession.getTransaction().commit();
             return clubSession.getSession_id();
@@ -154,14 +154,18 @@ public class MemberRepository {
         try (org.hibernate.Session hibernateSession = sessionFactory.openSession()) {
             hibernateSession.beginTransaction();
 
-            Member existingMember = hibernateSession.get(Member.class, member.getMember_id());
+            Member existingMember = hibernateSession.get(Member.class, member.member_id);
             if (existingMember == null) {
                 hibernateSession.getTransaction().rollback();
                 throw new IllegalArgumentException("Member not found");
             }
 
-            existingMember.setFitnessGoalTargetWeight(target_weight);
-            existingMember.setFitnessGoalTargetBodyFat(target_body_fat);
+            if (existingMember.fitnessGoal == null) {
+                existingMember.fitnessGoal = new com.example.entity.Fitness_Goal();
+                existingMember.fitnessGoal.setMember(existingMember);
+            }
+            existingMember.fitnessGoal.setTarget_weight(target_weight);
+            existingMember.fitnessGoal.setTarget_body_fat(target_body_fat);
 
             hibernateSession.getTransaction().commit();
         }
@@ -171,7 +175,7 @@ public class MemberRepository {
         try (org.hibernate.Session hibernateSession = sessionFactory.openSession()) {
             hibernateSession.beginTransaction();
 
-            Member existingMember = hibernateSession.get(Member.class, member.getMember_id());
+            Member existingMember = hibernateSession.get(Member.class, member.member_id);
             if (existingMember == null) {
                 hibernateSession.getTransaction().rollback();
                 throw new IllegalArgumentException("Member not found");
@@ -180,7 +184,8 @@ public class MemberRepository {
             Health_Metric healthMetric = new Health_Metric();
             healthMetric.setWeight(weight);
             healthMetric.setHeight(height);
-            existingMember.addHealthMetric(healthMetric);
+            healthMetric.setMember(existingMember);
+            existingMember.healthMetrics.add(healthMetric);
 
             hibernateSession.getTransaction().commit();
         }

@@ -1,6 +1,5 @@
 package com.example.service;
 import com.example.entity.Member;
-import com.example.repository.Database;
 import com.example.repository.MemberRepository;
 
 import java.util.ArrayList;
@@ -97,7 +96,7 @@ public class MemberService {
 
         try {
             Long sessionId = memberRepository.bookPrivateSession(
-                    member.getMember_id(), trainerId, roomId, start, end);
+                    member.member_id, trainerId, roomId, start, end);
             System.out.println("Private session booked. Session ID = " + sessionId);
         } catch (IllegalArgumentException e) {
             System.out.println("Booking failed: " + e.getMessage());
@@ -147,12 +146,12 @@ public class MemberService {
             System.out.println("Invalid choice or class not available.");
             return;
         }
-        boolean alreadyIn = memberRepository.isMemberEnrolled(member.getMember_id(), sessionId);
+        boolean alreadyIn = memberRepository.isMemberEnrolled(member.member_id, sessionId);
         if (alreadyIn) {
             System.out.println("You are already registered for this class.");
             return;
         }
-        memberRepository.enrollMemberInSession(member.getMember_id(), sessionId);
+        memberRepository.enrollMemberInSession(member.member_id, sessionId);
         System.out.println("Registered for group class " + sessionId);
     }
 
