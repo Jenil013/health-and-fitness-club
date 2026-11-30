@@ -10,6 +10,7 @@ import com.example.entity.Admin;
 import com.example.entity.Member;
 import com.example.entity.Room;
 import com.example.entity.Trainer;
+import com.example.entity.Health_Metric;
 
 
 public class MemberRepository {
@@ -176,8 +177,10 @@ public class MemberRepository {
                 throw new IllegalArgumentException("Member not found");
             }
 
-            existingMember.setHealthMetricWeight(weight);
-            existingMember.setHealthMetricHeight(height);
+            Health_Metric healthMetric = new Health_Metric();
+            healthMetric.setWeight(weight);
+            healthMetric.setHeight(height);
+            existingMember.addHealthMetric(healthMetric);
 
             hibernateSession.getTransaction().commit();
         }

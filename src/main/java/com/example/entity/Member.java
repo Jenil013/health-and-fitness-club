@@ -5,8 +5,11 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.CascadeType;
 
 import java.time.LocalDate;
 import java.util.HashSet;
@@ -36,17 +39,19 @@ public class Member {
     @Column(name = "date_of_birth")
     private LocalDate date_of_birth;
 
-    // Participates table
+    @OneToOne(mappedBy = "member", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private Fitness_Goal fitnessGoal;
+
+    @OneToMany(mappedBy = "member", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private Set<Health_Metric> healthMetrics = new HashSet<>();
+
+    // participates table
     @ManyToMany
     @JoinTable(
         name = "participates",
         joinColumns = @JoinColumn(name = "member_id"),
         inverseJoinColumns = @JoinColumn(name = "session_id")
     )
-
-    private Fitness_Goal fitnessGoal;
-    private Health_Metric healthMetric;
-
     private Set<Session> sessions = new HashSet<>();
 
     public Long getMember_id() {
@@ -100,18 +105,25 @@ public class Member {
         return fitnessGoal;
     }
     public void setFitnessGoalTargetBodyFat(double target_body_fat) {
-        this.fitnessGoal.setTarget_body_fat(target_body_fat);
+        getOrCreateFitnessGoal().setTarget_body_fat(target_body_fat);
     }
     public void setFitnessGoalTargetWeight(double target_weight) {
-        this.fitnessGoal.setTarget_weight(target_weight);
+        getOrCreateFitnessGoal().setTarget_weight(target_weight);
     }
 
-    public void setHealthMetricWeight(double weight) {
-        this.healthMetric.setWeight(weight);
+    private Fitness_Goal getOrCreateFitnessGoal() {
+        if (fitnessGoal == null) {
+            fitnessGoal = new Fitness_Goal();
+            fitnessGoal.setMember(this);
+        }
+        return fitnessGoal;
     }
-    public void setHealthMetricHeight(double height) {
-        this.healthMetric.setHeight(height);
+
+    public void addHealthMetric(Health_Metric healthMetric) {
+        healthMetric.setMember(this);
+        healthMetrics.add(healthMetric);
     }
+
     public Set<Session> getSessions() {
         return sessions;
     }

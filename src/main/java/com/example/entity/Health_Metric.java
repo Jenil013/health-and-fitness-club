@@ -41,4 +41,8 @@ public class Health_Metric {
     public void setWeight(double weight) {
         this.weight = weight;
     }
+
+    public void setMember(Member member) {
+        this.member = member;
+    }
 }
