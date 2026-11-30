@@ -34,6 +34,7 @@ public class MemberService {
         while(opt == -1){
             try{
                 opt = input.nextInt();
+                input.nextLine(); //Get rid of leftover \n on buffer
                 if(opt < 0 || opt > 5) throw new IllegalArgumentException();
             }
             catch(Exception e){
