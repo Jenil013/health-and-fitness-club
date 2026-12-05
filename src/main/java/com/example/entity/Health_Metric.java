@@ -45,4 +45,11 @@ public class Health_Metric {
     public void setMember(Member member) {
         this.member = member;
     }
+
+    // Getters
+    public int getHealth_metric_id() { return health_metric_id; }
+    public Double getWeight() { return weight; }
+    public Double getHeight() { return height; }
+    public Double getBody_fat() { return body_fat; }
+    public Integer getHeart_rate() { return heart_rate; }
 }

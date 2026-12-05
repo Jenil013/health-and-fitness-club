@@ -104,6 +104,8 @@ public class MemberService {
     }
 
     public void scheduleGroupClass(Member member) {
+
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         // Implementation for scheduling a group class
         Scanner sc = new Scanner(System.in); 
 
@@ -121,12 +123,12 @@ public class MemberService {
             if (enrolled >= s.getCapacity()) continue; // full = not available
             available.add(s);
             System.out.printf(
-                "ID: %d | Trainer: %s | Room: %d | %s → %s | Seats: %d/%d%n",
+                "ID: %d | Trainer: %s | Room: %d | %s to %s | Seats: %d/%d%n",
                 s.getSession_id(),
                 s.getTrainer().getName(),          
                 s.getRoom().getRoom_id(),       
-                s.getStart_at(),
-                s.getEnd_at(),
+                s.getStart_at().format(fmt), 
+                s.getEnd_at().format(fmt),
                 enrolled,
                 s.getCapacity()
             );
