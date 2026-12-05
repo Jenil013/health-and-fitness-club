@@ -20,13 +20,27 @@ public class MemberService {
         this.memberRepository = memberRepository;
     }
 
-    public void updateFitnessGoals(Member member, double target_weight, double target_body_fat) {
-        
-        memberRepository.updateFitnessGoals(member, target_weight, target_body_fat);
+    public void updateFitnessGoals(Member member) {
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.println("--- Update Fitness Goals ---");
+            System.out.print("Target Weight: ");
+            double target_weight = sc.nextDouble();
+            System.out.print("Target Body Fat: ");
+            double target_body_fat = sc.nextDouble();
+
+            memberRepository.updateFitnessGoals(member, target_weight, target_body_fat);
+        }
     }
 
-    public void inputHealthMetrics(Member member, double weight, double height) {
-        memberRepository.inputHealthMetrics(member, weight, height);
+    public void inputHealthMetrics(Member member) {
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.println("--- Input Health Metrics ---");
+            System.out.print("Weight: ");
+            double weight = sc.nextDouble();
+            System.out.print("Height: ");
+            double height = sc.nextDouble();
+            memberRepository.inputHealthMetrics(member, weight, height);
+        }
     }
 
     public void schedulePrivateSession(Member member) {
