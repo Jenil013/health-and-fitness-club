@@ -14,10 +14,6 @@ import com.example.service.AdminService;
 import com.example.service.MemberService;
 import com.example.service.TrainerService;
 
-/**
- * Hello world!
- *
- */
 public class App 
 {
     private static final Scanner INPUT = new Scanner(System.in);
