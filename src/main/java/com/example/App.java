@@ -12,6 +12,7 @@ import com.example.repository.Database;
  */
 public class App 
 {
+<<<<<<< HEAD
     public static void main( String[] args )
     {
         // connectToDatabase();
@@ -21,11 +22,16 @@ public class App
             if(db != null){
                 System.out.println("Connected to database successfully");
             }
+=======
+    public static void main(String[] args)
+    {
+        try {
+            Database db = new Database();
+            System.out.println("Database and Hibernate tables initialized");
+        } catch (Throwable e) {
+            e.printStackTrace();
+>>>>>>> main
         }
-        catch(Throwable e){
-            e.printStackTrace(); 
-        }
-
     }
 
     // void connectToDatabase() {

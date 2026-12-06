@@ -33,4 +33,23 @@ public class Health_Metric {
     @ManyToOne(optional = false)
     @JoinColumn (name = "member_id", nullable = false)
     private Member member;
+
+    public void setHeight(double height) {
+        this.height = height;
+    }
+
+    public void setWeight(double weight) {
+        this.weight = weight;
+    }
+
+    public void setMember(Member member) {
+        this.member = member;
+    }
+
+    // Getters
+    public int getHealth_metric_id() { return health_metric_id; }
+    public Double getWeight() { return weight; }
+    public Double getHeight() { return height; }
+    public Double getBody_fat() { return body_fat; }
+    public Integer getHeart_rate() { return heart_rate; }
 }
