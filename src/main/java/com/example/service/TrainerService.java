@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Scanner;
 
 import com.example.entity.Member;
+import com.example.entity.Session;
+import com.example.entity.Trainer;
 import com.example.entity.Fitness_Goal;
 import com.example.entity.Health_Metric;
 import com.example.repository.TrainerRepository;
@@ -16,12 +18,30 @@ public class TrainerService {
         this.trainerRepository = trainerRepository;
     }
 
-    public void setAvailability() {
+    public void setAvailability(Trainer trainer) {
         // Implementation for setting trainer availability
+        System.out.println("--- Set Trainer Availability ---");
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter start time (YYYY-MM-DD HH:MM): ");
+        String startTime = scanner.nextLine();
+        System.out.println("Enter end time (YYYY-MM-DD HH:MM): ");
+        String endTime = scanner.nextLine();
+
+        trainerRepository.saveTrainerAvailability(trainer.getTrainer_id(), startTime, endTime);
+        System.out.println("Availability set successfully.");
     }
 
-    public void viewSchedule() {
-        // Implementation for viewing trainer schedule
+    public void viewSchedule(Trainer trainer) {
+        System.out.println("--- Viewing Trainer Schedule ---");
+        List<Session> sessions = trainerRepository.getSessionsForTrainer(trainer.getTrainer_id());
+        
+        for (Session session : sessions) {
+            System.out.println("Session ID: " + session.getSession_id());
+            System.out.println("Start Time: " + session.getStart_at());
+            System.out.println("End Time: " + session.getEnd_at());
+            System.out.println("Room: " + session.getRoom().getRoom_id());
+            System.out.println("---------------------------");
+        }
     }
 
     public void lookupMember() {
