@@ -5,6 +5,7 @@ import com.example.repository.MemberRepository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -16,42 +17,40 @@ import com.example.entity.Room;
 
 public class MemberService {
     private final MemberRepository memberRepository;
-    public MemberService(MemberRepository memberRepository) {
+    private final Scanner scanner;
+
+    public MemberService(MemberRepository memberRepository, Scanner scanner) {
         this.memberRepository = memberRepository;
+        this.scanner = scanner;
     }
 
     public void updateFitnessGoals(Member member) {
-        try (Scanner sc = new Scanner(System.in)) {
-            System.out.println("--- Update Fitness Goals ---");
-            System.out.print("Target Weight: ");
-            double target_weight = sc.nextDouble();
-            System.out.print("Target Body Fat: ");
-            double target_body_fat = sc.nextDouble();
+        System.out.println("--- Update Fitness Goals ---");
+        System.out.print("Target Weight: ");
+        double target_weight = scanner.nextDouble();
+        System.out.print("Target Body Fat: ");
+        double target_body_fat = scanner.nextDouble();
 
-            memberRepository.updateFitnessGoals(member, target_weight, target_body_fat);
-        }
+        memberRepository.updateFitnessGoals(member, target_weight, target_body_fat);
     }
 
     public void inputHealthMetrics(Member member) {
-        try (Scanner sc = new Scanner(System.in)) {
-            System.out.println("--- Input Health Metrics ---");
-            System.out.print("Weight: ");
-            double weight = sc.nextDouble();
-            System.out.print("Height: ");
-            double height = sc.nextDouble();
-            memberRepository.inputHealthMetrics(member, weight, height);
-        }
+        System.out.println("--- Input Health Metrics ---");
+        System.out.print("Weight: ");
+        double weight = scanner.nextDouble();
+        System.out.print("Height: ");
+        double height = scanner.nextDouble();
+        memberRepository.inputHealthMetrics(member, weight, height);
     }
 
     public void schedulePrivateSession(Member member) {
-        Scanner sc = new Scanner(System.in);
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
         System.out.println("--- Schedule Private Session ---");
         System.out.print("Start (yyyy-MM-dd HH:mm): ");
-        String startStr = sc.nextLine().trim();
+        String startStr = scanner.nextLine().trim();
         System.out.print("End   (yyyy-MM-dd HH:mm): ");
-        String endStr = sc.nextLine().trim();
+        String endStr = scanner.nextLine().trim();
 
         LocalDateTime start;
         LocalDateTime end;
@@ -89,7 +88,7 @@ public class MemberService {
         }
 
         System.out.print("Pick Trainer ID (0 = cancel): ");
-        long trainerId = sc.nextLong();
+        long trainerId = scanner.nextLong();
         if (trainerId == 0) return;
         boolean validTrainer = trainers.stream()
                 .anyMatch(t -> t.getTrainer_id().equals(trainerId));
@@ -99,7 +98,7 @@ public class MemberService {
         }
 
         System.out.print("Pick Room ID (0 = cancel): ");
-        long roomId = sc.nextLong();
+        long roomId = scanner.nextLong();
         if (roomId == 0) return;
         boolean validRoom = rooms.stream()
                 .anyMatch(r -> r.getRoom_id().equals(roomId));
@@ -121,8 +120,6 @@ public class MemberService {
 
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         // Implementation for scheduling a group class
-        Scanner sc = new Scanner(System.in); 
-
         // find upcoming group sessions
         List<Session> groups = memberRepository.findUpcomingGroupSessions();
 
@@ -152,7 +149,7 @@ public class MemberService {
             return;
         }
         System.out.print("Enter session ID to join (0 = cancel): ");
-        long sessionId = sc.nextLong();
+        long sessionId = scanner.nextLong();
         if (sessionId == 0) return;
         Session chosen = available.stream()
             .filter(s -> s.getSession_id().equals(sessionId))
@@ -178,5 +175,34 @@ public class MemberService {
     public void viewDashboard(Member member) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'viewDashboard'");
+    }
+    public Member createMember() {
+        System.out.println("Create account selected.");
+        scanner.nextLine();
+        System.out.print("Enter your name: ");
+        String name = scanner.nextLine();
+        System.out.print("Enter your email: ");
+        String newEmail = scanner.nextLine();
+        System.out.print("Enter your phone: ");
+        String phone = scanner.nextLine();
+        System.out.print("Enter your gender: ");
+        String gender = scanner.nextLine();
+        System.out.print("Enter your date of birth (yyyy-MM-dd): ");
+        String dobStr = scanner.nextLine();
+        LocalDate dob;
+        try {
+            dob = LocalDate.parse(dobStr);
+        } catch (Exception e) {
+            System.out.println("Invalid date format. Please use yyyy-MM-dd.");
+            return null;
+        }
+        Member member = new Member();
+        member.name = name;
+        member.email = newEmail;
+        member.phone = phone;
+        member.gender = gender;
+        member.date_of_birth = dob;
+        memberRepository.create(member);
+        return member;
     }
 }

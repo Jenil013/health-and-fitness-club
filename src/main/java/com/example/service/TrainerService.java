@@ -14,8 +14,11 @@ import com.example.repository.TrainerRepository;
 public class TrainerService {
 
     private final TrainerRepository trainerRepository;
-    public TrainerService(TrainerRepository trainerRepository) {
+    private final Scanner scanner;
+
+    public TrainerService(TrainerRepository trainerRepository, Scanner scanner) {
         this.trainerRepository = trainerRepository;
+        this.scanner = scanner;
     }
 
     public Trainer findTrainerById(String trainerId) {
@@ -25,7 +28,6 @@ public class TrainerService {
     public void setAvailability(Trainer trainer) {
         // Implementation for setting trainer availability
         System.out.println("--- Set Trainer Availability ---");
-        Scanner scanner = new Scanner(System.in);
         System.out.println("Enter start time (YYYY-MM-DD HH:MM): ");
         String startTime = scanner.nextLine();
         System.out.println("Enter end time (YYYY-MM-DD HH:MM): ");
@@ -33,7 +35,6 @@ public class TrainerService {
 
         trainerRepository.saveTrainerAvailability(trainer.getTrainer_id(), startTime, endTime);
         System.out.println("Availability set successfully.");
-        scanner.close();
     }
 
     public void viewSchedule(Trainer trainer) {
@@ -51,8 +52,6 @@ public class TrainerService {
 
     public void lookupMember() {
         // Implementation for looking up member information (search by name, ID, etc.)
-        Scanner scanner = new Scanner(System.in);
-
         System.out.println("--- Member Lookup ---");
         System.out.println("Enter member ID (0 = cancel): ");
 
