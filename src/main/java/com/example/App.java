@@ -3,11 +3,13 @@ package com.example;
 import java.time.LocalDate;
 import java.util.Scanner;
 
+import com.example.entity.Admin;
 import com.example.entity.Member;
 import com.example.entity.Trainer;
 import com.example.repository.Database;
 import com.example.repository.MemberRepository;
 import com.example.repository.TrainerRepository;
+import com.example.service.AdminService;
 import com.example.service.MemberService;
 import com.example.service.TrainerService;
 
@@ -168,7 +170,53 @@ public class App
 
     }
     public static void AdminUser() {
-
+        System.out.println("Welcome, Admin!");
+        System.out.println("Please login with your admin ID: ");
+        Scanner scanner = new Scanner(System.in);
+        String adminId = scanner.nextLine();
+        AdminRepository adminRepository = new AdminRepository();
+        AdminService adminService = new AdminService();
+        Admin admin = adminService.findAdminById(adminId);
+        System.out.println("Welcome, Admin " + admin.getName() + "!");
+        System.out.println("Main Menu:");
+        System.out.println("1. Schedule a Class");
+        System.out.println("2. Assign Room for a Class");
+        System.out.println("3. Assign Trainer to a Class");
+        System.out.println("4. Update Class Schedules");
+        System.out.println("5. Log Equipment Issue");
+        System.out.println("6. Track Equipment Repair Status");
+        System.out.println("7. Assign Equipment to Classes/Rooms");
+        System.out.println("8. Associate Equipment with a Room");
+        System.out.print("Enter your choice (1-8): ");
+        int choice = scanner.nextInt();
+        switch (choice) {
+            case 1:
+                adminService.scheduleClass();
+                break;
+            case 2:
+                adminService.assignRoom();
+                break;
+            case 3:
+                adminService.assignTrainer();
+                break;
+            case 4:
+                adminService.updateSchedules();
+                break;
+            case 5:
+                adminService.logIssue();
+                break;
+            case 6:
+                adminService.trackRepairStatus();
+                break;
+            case 7:
+                adminService.assignEquipment();
+                break;
+            case 8:
+                adminService.associateEquipmentWithRoom();
+                break;
+            default:
+                System.out.println("Invalid choice. Try again.");
+        }
     }
 
 }
