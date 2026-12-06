@@ -36,7 +36,6 @@ public class App
     }
 }
 
-<<<<<<< HEAD
     // void connectToDatabase() {
     //     String url = "postgresql://postgres:COMP3005-FinalProject@db.lenhbdsuegmwuxmuzrtu.supabase.co:5432/postgres";
     //     String username = "postgres";
@@ -59,6 +58,3 @@ public class App
     //     }
     // }
 // }
-=======
-}
->>>>>>> origin/main
