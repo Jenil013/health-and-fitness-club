@@ -18,8 +18,17 @@ public class TrainerService {
         this.trainerRepository = trainerRepository;
     }
 
-    public void setAvailability() {
+    public void setAvailability(Trainer trainer) {
         // Implementation for setting trainer availability
+        System.out.println("--- Set Trainer Availability ---");
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter start time (YYYY-MM-DD HH:MM): ");
+        String startTime = scanner.nextLine();
+        System.out.println("Enter end time (YYYY-MM-DD HH:MM): ");
+        String endTime = scanner.nextLine();
+
+        trainerRepository.saveTrainerAvailability(trainer.getTrainer_id(), startTime, endTime);
+        System.out.println("Availability set successfully.");
     }
 
     public void viewSchedule(Trainer trainer) {

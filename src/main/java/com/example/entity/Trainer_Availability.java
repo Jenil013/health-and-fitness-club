@@ -30,11 +30,23 @@ public class Trainer_Availability {
         return id;
     }
 
+    public void setId(Trainer_AvailabilityId id) {
+        this.id = id;
+    }
+
     public LocalDateTime getEnd_at() {
         return end_at;
     }
 
+    public void setEnd_at(LocalDateTime end_at) {
+        this.end_at = end_at;
+    }
+
     public Trainer getTrainer() {
         return trainer;
+    }
+
+    public void setTrainer(Trainer trainer) {
+        this.trainer = trainer;
     }
 }
