@@ -1,10 +1,15 @@
 package com.example;
 
+import java.time.LocalDate;
+
 // import java.sql.Connection;
 // import java.sql.DriverManager;
 // import java.sql.SQLException;
 
 import com.example.repository.Database;
+import com.example.repository.MemberRepository;
+import com.example.service.MemberService;
+import com.example.entity.*;
 
 /**
  * Hello world!
@@ -12,27 +17,24 @@ import com.example.repository.Database;
  */
 public class App 
 {
-<<<<<<< HEAD
-    public static void main( String[] args )
+    public static void main(String[] args)
     {
-        // connectToDatabase();
         Database db;
         try{
             db = new Database();
             if(db != null){
                 System.out.println("Connected to database successfully");
             }
-=======
-    public static void main(String[] args)
-    {
-        try {
-            Database db = new Database();
-            System.out.println("Database and Hibernate tables initialized");
-        } catch (Throwable e) {
-            e.printStackTrace();
->>>>>>> main
         }
+        catch(Throwable e){
+            e.printStackTrace(); 
+            return;
+        }
+        //Repository and Services set up
+        MemberRepository mRepository = new MemberRepository(db);
+        MemberService mService = new MemberService(mRepository);
     }
+}
 
     // void connectToDatabase() {
     //     String url = "postgresql://postgres:COMP3005-FinalProject@db.lenhbdsuegmwuxmuzrtu.supabase.co:5432/postgres";
@@ -55,4 +57,4 @@ public class App
     //         e.printStackTrace();
     //     }
     // }
-}
+// }

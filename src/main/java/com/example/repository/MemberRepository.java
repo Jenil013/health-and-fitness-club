@@ -12,16 +12,23 @@ import com.example.entity.Room;
 import com.example.entity.Trainer;
 import com.example.entity.Health_Metric;
 
-
 public class MemberRepository {
 
-    private final SessionFactory sessionFactory =
-            new Configuration().configure().buildSessionFactory();
+    private Database db;
+    private final SessionFactory sessionFactory;
 
+    public MemberRepository(Database db){
+        this.db = db;
+        sessionFactory = db.getSessionFactory();
+    }
     public void close() {
         sessionFactory.close();
     }
 
+
+    public Database getDB(){
+        return this.db;
+    }
     public List<Member> findAll() {
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             return session.createQuery("FROM Member", Member.class).getResultList();
@@ -169,6 +176,10 @@ public class MemberRepository {
 
             hibernateSession.getTransaction().commit();
         }
+    }
+
+    public void updatePersonalInfo(){
+
     }
 
     public void inputHealthMetrics(Member member, double weight, double height) {

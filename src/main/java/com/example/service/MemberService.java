@@ -18,7 +18,7 @@ import com.example.entity.Room;
 import com.example.repository.Database; //Used temporarily
 public class MemberService {
     private final MemberRepository memberRepository;
-    
+
     public MemberService(MemberRepository memberRepository) {
         this.memberRepository = memberRepository;
     }
@@ -176,7 +176,7 @@ public class MemberService {
 
     public void updatePersonalInfo(Member member) {
         // Implementation for updating personal information (address, contact info, etc.)
-        Database db = new Database(); //Replace with Repository class function
+        Database db = memberRepository.getDB();
         Scanner input = new Scanner(System.in);
         System.out.println("--- Update Personal Information ---");
         System.out.println("1: Name\n2: Date of birth\n3: Gender(M/F)\n4: Email\n5: Phone\n0: Cancel");
@@ -203,7 +203,6 @@ public class MemberService {
                     newName = input.nextLine().trim();
                 }
                 member.setName(newName);
-                //Replace with Repository class function
                 try{
                     db.update(member);
                     System.out.println("New name saved successfully");
@@ -242,13 +241,59 @@ public class MemberService {
                 
                 break;
             case 3:
-                
+                System.out.print("Enter gender update (M/F): ");
+                String newGender = input.nextLine().trim();
+                System.out.println("newGender == M: "+newGender.toUpperCase().equals("M"));
+                while(!newGender.toUpperCase().equals("M") && !newGender.toUpperCase().equals("F")){
+                    System.err.println("Gender must be 'M' or 'F'");
+                    System.out.print("Enter gender update (M/F): ");
+                    newGender = input.nextLine().trim();
+                }
+                member.gender = newGender;
+                try{
+                    db.update(member);
+                    System.out.println("New gender saved successfully");
+                }
+                catch(Throwable e){
+                    System.err.println("Error saving new gender.");
+                    e.printStackTrace();
+                }
                 break;
             case 4:
-                
+                System.out.print("Enter new Email: ");
+                String newEmail = input.nextLine().trim();
+                while(newEmail.equals("")){
+                    System.err.println("New Email cannot be empty.");
+                    System.out.print("Enter new Email: ");
+                    newEmail = input.nextLine().trim();
+                }
+                member.email = newEmail;
+                try{
+                    db.update(member);
+                    System.out.println("New Email saved successfully");
+                }
+                catch(Throwable e){
+                    System.err.println("Error saving new Email.");
+                    e.printStackTrace();
+                }
                 break;
             case 5:
-
+                System.out.print("Enter new Phone: ");
+                String newPhone = input.nextLine().trim();
+                while(newPhone.equals("")){
+                    System.err.println("New Phone cannot be empty.");
+                    System.out.print("Enter new Phone: ");
+                    newPhone = input.nextLine().trim();
+                }
+                member.setPhone(newPhone);
+                try{
+                    db.update(member);
+                    System.out.println("New Phone saved successfully");
+                }
+                catch(Throwable e){
+                    System.err.println("Error saving new Phone.");
+                    e.printStackTrace();
+                }
                 break;
         
             case 0:

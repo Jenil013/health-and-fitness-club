@@ -67,5 +67,39 @@ public class Member {
         this.date_of_birth = dob;
     }
 
-    //No need for getters and setters if members are public   
+    //No need for getters and setters if members are public
+    public void setMember_id(Long member_id) {
+        this.member_id = member_id;
+    }
+
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+
+    public void setDate_of_birth(LocalDate date_of_birth) {
+        this.date_of_birth = date_of_birth;
+    }
+    // Getters
+    public Long getMember_id() { return member_id; }
+    public String getName() { return name; }
+    public String getEmail() { return email; }
+    public String getPhone() { return phone; }
+    public String getGender() { return gender; }
+    public LocalDate getDate_of_birth() { return date_of_birth; }
+   
 }
