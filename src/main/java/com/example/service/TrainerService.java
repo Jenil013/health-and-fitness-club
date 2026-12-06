@@ -29,6 +29,7 @@ public class TrainerService {
 
         trainerRepository.saveTrainerAvailability(trainer.getTrainer_id(), startTime, endTime);
         System.out.println("Availability set successfully.");
+        scanner.close();
     }
 
     public void viewSchedule(Trainer trainer) {
@@ -93,7 +94,6 @@ public class TrainerService {
                     System.out.println("Target body fat: " + fitnessGoal.getTarget_body_fat());
                 }
             }
-
             // See Member's Health Metric
             else if (choice == 2) {
                  List<Health_Metric> metrics = trainerRepository.findHealthMetricsByMemberId(memberId);
@@ -134,7 +134,6 @@ public class TrainerService {
                 System.out.println("Invalid choice. Please try again.");
             }
         }
-
     }
 
 }
