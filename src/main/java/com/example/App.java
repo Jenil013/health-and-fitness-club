@@ -9,6 +9,7 @@ import com.example.entity.Trainer;
 import com.example.repository.Database;
 import com.example.repository.MemberRepository;
 import com.example.repository.TrainerRepository;
+import com.example.repository.AdminRepository;
 import com.example.service.AdminService;
 import com.example.service.MemberService;
 import com.example.service.TrainerService;

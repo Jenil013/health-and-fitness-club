@@ -174,4 +174,9 @@ public class MemberService {
     public void updatePersonalInfo() {
         // Implementation for updating personal information (address, contact info, etc.)
     }
+
+    public void viewDashboard(Member member) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'viewDashboard'");
+    }
 }
