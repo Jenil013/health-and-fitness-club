@@ -53,4 +53,13 @@ public class Member {
         inverseJoinColumns = @JoinColumn(name = "session_id")
     )
     public Set<Session> sessions = new HashSet<>();
+
+    // Getters
+    public Long getMember_id() { return member_id; }
+    public String getName() { return name; }
+    public String getEmail() { return email; }
+    public String getPhone() { return phone; }
+    public String getGender() { return gender; }
+    public LocalDate getDate_of_birth() { return date_of_birth; }
+   
 }
