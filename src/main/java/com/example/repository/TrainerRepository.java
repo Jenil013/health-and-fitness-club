@@ -22,6 +22,12 @@ public class TrainerRepository {
         sessionFactory.close();
     }
 
+    public Trainer findTrainerById(String trainerId) {
+        try (org.hibernate.Session session = sessionFactory.openSession()) {
+            return session.get(Trainer.class, trainerId);
+        }
+    }
+
     //Find Member by id
     public Member findMemberById(Long memberId) {
         try (org.hibernate.Session session = sessionFactory.openSession()) {

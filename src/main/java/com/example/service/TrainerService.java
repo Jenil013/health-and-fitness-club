@@ -18,6 +18,10 @@ public class TrainerService {
         this.trainerRepository = trainerRepository;
     }
 
+    public Trainer findTrainerById(String trainerId) {
+        return trainerRepository.findTrainerById(trainerId);
+    }
+
     public void setAvailability(Trainer trainer) {
         // Implementation for setting trainer availability
         System.out.println("--- Set Trainer Availability ---");

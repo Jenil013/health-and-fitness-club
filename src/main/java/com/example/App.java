@@ -4,10 +4,12 @@ import java.time.LocalDate;
 import java.util.Scanner;
 
 import com.example.entity.Member;
-
+import com.example.entity.Trainer;
 import com.example.repository.Database;
 import com.example.repository.MemberRepository;
+import com.example.repository.TrainerRepository;
 import com.example.service.MemberService;
+import com.example.service.TrainerService;
 
 /**
  * Hello world!
@@ -136,6 +138,33 @@ public class App
         }
     }
     public static void TrainerUser() {
+        System.out.println("Welcome, Trainer!");
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Please login with your trainer ID: ");
+        String trainerId = scanner.nextLine();
+        TrainerRepository trainerRepository = new TrainerRepository();
+        TrainerService trainerService = new TrainerService(trainerRepository);
+        Trainer trainer = trainerService.findTrainerById(trainerId);
+        System.out.println("Welcome, Trainer " + trainer.getName() + "!");
+        System.out.println("Main Menu:");
+        System.out.println("1. Set Availability");
+        System.out.println("2. View Schedule");
+        System.out.println("3. Lookup Member Information");
+        System.out.print("Enter your choice (1-3): ");
+        int choice = scanner.nextInt();
+        switch (choice) {
+            case 1:
+                trainerService.setAvailability(trainer);
+                break;
+            case 2:
+                trainerService.viewSchedule(trainer);
+                break;
+            case 3:
+                trainerService.lookupMember();
+                break;
+            default:
+                System.out.println("Invalid choice. Try again.");
+        }
 
     }
     public static void AdminUser() {
