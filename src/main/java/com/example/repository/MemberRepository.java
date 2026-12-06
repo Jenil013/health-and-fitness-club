@@ -178,9 +178,6 @@ public class MemberRepository {
         }
     }
 
-    public void updatePersonalInfo(){
-
-    }
 
     public void inputHealthMetrics(Member member, double weight, double height) {
         try (org.hibernate.Session hibernateSession = sessionFactory.openSession()) {

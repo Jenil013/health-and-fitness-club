@@ -67,7 +67,8 @@ public class Member {
         this.date_of_birth = dob;
     }
 
-    //No need for getters and setters if members are public
+    //Some parts of the code already depend on the setters so I just left them even
+    // though we discussed removing them
     public void setMember_id(Long member_id) {
         this.member_id = member_id;
     }

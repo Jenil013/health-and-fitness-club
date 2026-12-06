@@ -13,9 +13,8 @@ import java.time.format.DateTimeParseException;
 import com.example.entity.Session;
 import com.example.entity.Trainer;
 import com.example.entity.Room;
+import com.example.repository.Database;
 
-
-import com.example.repository.Database; //Used temporarily
 public class MemberService {
     private final MemberRepository memberRepository;
 
@@ -229,7 +228,6 @@ public class MemberService {
                     }
                 }
                 member.setDate_of_birth(new_dob);
-                //Replace with Repository class function
                 try{
                     db.update(member);
                     System.out.println("Date of birth saved successfully");
