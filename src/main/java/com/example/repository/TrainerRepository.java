@@ -61,7 +61,7 @@ public class TrainerRepository {
     }
 
     public boolean saveTrainerAvailability(Long trainerId, String startTime, String endTime) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("YYYY-MM-DD HH:mm");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             LocalDateTime startAt = LocalDateTime.parse(startTime, formatter);
