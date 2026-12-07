@@ -14,14 +14,20 @@ import com.example.repository.TrainerRepository;
 public class TrainerService {
 
     private final TrainerRepository trainerRepository;
-    public TrainerService(TrainerRepository trainerRepository) {
+    private final Scanner scanner;
+
+    public TrainerService(TrainerRepository trainerRepository, Scanner scanner) {
         this.trainerRepository = trainerRepository;
+        this.scanner = scanner;
+    }
+
+    public Trainer findTrainerById(String trainerId) {
+        return trainerRepository.findTrainerById(trainerId);
     }
 
     public void setAvailability(Trainer trainer) {
         // Implementation for setting trainer availability
         System.out.println("--- Set Trainer Availability ---");
-        Scanner scanner = new Scanner(System.in);
         System.out.println("Enter start time (YYYY-MM-DD HH:MM): ");
         String startTime = scanner.nextLine();
         System.out.println("Enter end time (YYYY-MM-DD HH:MM): ");
@@ -46,8 +52,6 @@ public class TrainerService {
 
     public void lookupMember() {
         // Implementation for looking up member information (search by name, ID, etc.)
-        Scanner scanner = new Scanner(System.in);
-
         System.out.println("--- Member Lookup ---");
         System.out.println("Enter member ID (0 = cancel): ");
 
@@ -93,7 +97,6 @@ public class TrainerService {
                     System.out.println("Target body fat: " + fitnessGoal.getTarget_body_fat());
                 }
             }
-
             // See Member's Health Metric
             else if (choice == 2) {
                  List<Health_Metric> metrics = trainerRepository.findHealthMetricsByMemberId(memberId);
@@ -134,7 +137,6 @@ public class TrainerService {
                 System.out.println("Invalid choice. Please try again.");
             }
         }
-
     }
 
 }
