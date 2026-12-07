@@ -24,6 +24,26 @@ public class MemberRepository {
     public void close() {
         sessionFactory.close();
     }
+    public Member findById(Long memberId) {
+        try (org.hibernate.Session session = sessionFactory.openSession()) {
+            return session.get(Member.class, memberId);
+        }
+    }
+    public Member findByEmail(String email) {
+        try (org.hibernate.Session session = sessionFactory.openSession()) {
+            return session.createQuery("FROM Member m WHERE m.email = :email", Member.class)
+                    .setParameter("email", email)
+                    .uniqueResult();
+        }
+    }
+    public Member create(Member member) {
+        try (org.hibernate.Session session = sessionFactory.openSession()) {
+            session.beginTransaction();
+            session.persist(member);
+            session.getTransaction().commit();
+            return member;
+        }
+    }
 
 
     public Database getDB(){
