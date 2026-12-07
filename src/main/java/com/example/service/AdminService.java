@@ -14,16 +14,17 @@ import com.example.entity.Admin;
 
 public class AdminService {
 
-    private AdminRepository adminRepository;
-    private Scanner scanner;
-    
+    private final AdminRepository adminRepository;
+    private final Scanner scanner;
+    private final SessionFactory sessionFactory;
+
+
     public AdminService(AdminRepository adminRepository, Scanner scanner){
         this.adminRepository = adminRepository;
         this.scanner = scanner;
-
+        this.sessionFactory = adminRepository.getDB().getSessionFactory();
     }
 
-    private final SessionFactory sessionFactory = adminRepository.getDB().getSessionFactory();
 
     public void close() {
         sessionFactory.close();

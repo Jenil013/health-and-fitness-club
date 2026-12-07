@@ -3,9 +3,9 @@ package com.example.repository;
 import com.example.entity.Admin;
 public class AdminRepository extends Repository{
 
-public AdminRepository(Database db){
-    super(db);
-}
+    public AdminRepository(Database db){
+        super(db);
+    }
 
 
     public Admin findAdminById(String adminId) {

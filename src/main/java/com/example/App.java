@@ -176,7 +176,7 @@ public class App
         Scanner scanner = INPUT;
         String adminId = scanner.nextLine();
         AdminRepository adminRepository = new AdminRepository(db);
-        AdminService adminService = new AdminService(adminRepository, scanner);
+        AdminService adminService = new AdminService(adminRepository, INPUT);
         Admin admin = adminService.findAdminById(adminId);
         if (admin == null) {
             System.out.println("Admin not found.");
