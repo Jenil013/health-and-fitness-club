@@ -17,6 +17,18 @@ public class App
 {
     private static final Scanner INPUT = new Scanner(System.in);
 
+    private static int readChoice() {
+        if (!INPUT.hasNextLine()) {
+            return 0;               // end of input -> treat as logout/exit
+        }
+        String line = INPUT.nextLine().trim();
+        try {
+            return Integer.parseInt(line);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
     public static void main(String[] args)
     {
         Database db;
@@ -32,18 +44,20 @@ public class App
             return;
         }
         
-        System.out.println("Welcome to the Health and Fitness Club Management System!");
-        System.out.println("Please select your user type:");
-        System.out.println("1. Member");
-        System.out.println("2. Trainer");
-        System.out.println("3. Admin");
         while (true) {
-            System.out.print("Enter your choice (1-3): ");
-            if (!INPUT.hasNextInt()) {
+            System.out.println();
+            System.out.println("Welcome to the Health and Fitness Club Management System!");
+            System.out.println("Please select your user type:");
+            System.out.println("1. Member");
+            System.out.println("2. Trainer");
+            System.out.println("3. Admin");
+            System.out.println("0. Exit");
+            System.out.print("Enter your choice (0-3): ");
+            int choice = readChoice();
+            if (choice == 0) {
+                System.out.println("Goodbye!");
                 break;
             }
-            int choice = INPUT.nextInt();
-            INPUT.nextLine();
             switch (choice) {
                 case 1:
                     MemberUser(db);
@@ -58,24 +72,22 @@ public class App
                     System.out.println("Invalid choice. Try again.");
             }
         }
+                
     }
 
     public static void MemberUser(Database db) {
         System.out.println("Welcome, Member!");
         Member member = null;
         MemberRepository memberRepository = new MemberRepository(db);
+        Scanner scanner = INPUT;
         MemberService memberService = new MemberService(memberRepository, INPUT);
         System.out.print("Log in, or create an account? (1. Log in, 2. Create account): ");
-        Scanner scanner = INPUT;
-        if (!scanner.hasNextInt()) {
-            return;
-        }
-        int choice = scanner.nextInt();
-        switch (choice) {
+        int loginChoice = readChoice();
+        switch (loginChoice) {
             case 1:
                 System.out.println("Log in selected.");
                 System.out.print("Enter your email: ");
-                String email = scanner.next();
+                String email = scanner.nextLine().trim();
                 member = memberRepository.findByEmail(email);
                 if (member == null) {
                     System.out.println("No account found with that email.");
@@ -96,16 +108,16 @@ public class App
             System.out.println("Main Menu:");
             System.out.println("1. View Dashboard");
             System.out.println("2. Update Fitness Goals");
-            System.out.println("3. View Health Metrics");
+            System.out.println("3. Input Health Metrics");
             System.out.println("4. Schedule a private session");
             System.out.println("5. Register for a group class");
-            System.out.print("Enter your choice (1-5): ");
-            if (!scanner.hasNextInt()) {
-                return;
-            }
-            int mainChoice = scanner.nextInt();
-            scanner.nextLine();
-            switch (mainChoice) {
+            System.out.println("0. Logout");
+            System.out.print("Enter your choice (0-5): ");
+            int choice = readChoice();
+            switch (choice) {
+                case 0:
+                    System.out.println("Logging out...");
+                    return;
                 case 1:
                     System.out.println("View Dashboard selected.");
                     memberService.viewDashboard(member);
@@ -149,13 +161,13 @@ public class App
             System.out.println("1. Set Availability");
             System.out.println("2. View Schedule");
             System.out.println("3. Lookup Member Information");
-            System.out.print("Enter your choice (1-3): ");
-            if (!scanner.hasNextInt()) {
-                return;
-            }
-            int choice = scanner.nextInt();
-            scanner.nextLine();
+            System.out.println("0. Logout");
+            System.out.print("Enter your choice (0-3): ");
+            int choice = readChoice();
             switch (choice) {
+                case 0:
+                    System.out.println("Logging out...");
+                    return;
                 case 1:
                     trainerService.setAvailability(trainer);
                     break;
@@ -176,7 +188,8 @@ public class App
         Scanner scanner = INPUT;
         String adminId = scanner.nextLine();
         AdminRepository adminRepository = new AdminRepository(db);
-        AdminService adminService = new AdminService(adminRepository, scanner);
+        MemberRepository memberRepository = new MemberRepository(db);
+        AdminService adminService = new AdminService(adminRepository, memberRepository, scanner);
         Admin admin = adminService.findAdminById(adminId);
         if (admin == null) {
             System.out.println("Admin not found.");
@@ -186,46 +199,39 @@ public class App
         while (true) {
             System.out.println("Main Menu:");
             System.out.println("1. Schedule a Class");
-            System.out.println("2. Assign Room for a Class");
-            System.out.println("3. Assign Trainer to a Class");
-            System.out.println("4. Update Class Schedules");
-            System.out.println("5. Log Equipment Issue");
-            System.out.println("6. View Equipment Status");
-            System.out.println("7. Assign Repair Task");
-            System.out.println("8. Track Equipment Repair Status");
-            System.out.println("9. Associate Equipment with a Room");
-            System.out.print("Enter your choice (1-8): ");
-            if (!scanner.hasNextInt()) {
-                return;
-            }
-            int choice = scanner.nextInt();
-            scanner.nextLine();
+            System.out.println("2. Update Class Schedules");
+            System.out.println("3. Log Equipment Issue");
+            System.out.println("4. View Equipment Status");
+            System.out.println("5. Assign Repair Task");
+            System.out.println("6. Track Equipment Repair Status");
+            System.out.println("7. Associate Equipment with a Room");
+            System.out.println("0. Logout");
+            System.out.print("Enter your choice (0-7): ");
+    
+            int choice = readChoice();
             switch (choice) {
+                case 0:
+                    System.out.println("Logging out...");
+                    return;
                 case 1:
-                    adminService.scheduleClass();
+                    adminService.scheduleClass(admin);
                     break;
                 case 2:
-                    adminService.assignRoom();
-                    break;
-                case 3:
-                    adminService.assignTrainer();
-                    break;
-                case 4:
                     adminService.updateSchedules();
                     break;
-                case 5:
+                case 3:
                     adminService.logIssue(admin);
                     break;
-                case 6:
+                case 4:
                     adminService.viewEquipmentStatus();
                     break;
-                case 7:
+                case 5:
                     adminService.assignRepairTask();
                     break;
-                case 8:
+                case 6:
                     adminService.trackRepairStatus();
                     break;
-                case 9:
+                case 7:
                     adminService.associateEquipmentWithRoom();
                     break;
                 default:

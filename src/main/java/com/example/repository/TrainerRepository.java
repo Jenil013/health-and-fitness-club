@@ -60,9 +60,11 @@ public TrainerRepository(Database db){
                     "JOIN FETCH s.trainer " +
                     "JOIN FETCH s.room " +
                     "WHERE s.trainer.trainer_id = :trainerId " +
+                    "AND s.start_at > :now " +
                     "ORDER BY s.start_at",
                     Session.class)
                     .setParameter("trainerId", trainerId)
+                    .setParameter("now", LocalDateTime.now())
                     .getResultList();
         }
     }

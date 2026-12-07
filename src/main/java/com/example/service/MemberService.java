@@ -26,21 +26,32 @@ public class MemberService {
 
     public void updateFitnessGoals(Member member) {
         System.out.println("--- Update Fitness Goals ---");
-        System.out.print("Target Weight: ");
-        double target_weight = scanner.nextDouble();
-        System.out.print("Target Body Fat: ");
-        double target_body_fat = scanner.nextDouble();
 
-        memberRepository.updateFitnessGoals(member, target_weight, target_body_fat);
+        try{
+            System.out.print("Target Weight: ");
+            double target_weight = Double.parseDouble(scanner.nextLine().trim());
+            System.out.print("Target Body Fat: ");
+            double target_body_fat = Double.parseDouble(scanner.nextLine().trim());
+
+            memberRepository.updateFitnessGoals(member, target_weight, target_body_fat);
+            System.out.println("Fitness goals updated.");
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid number entered. Fitness goals were not updated.");
+        }
     }
 
     public void inputHealthMetrics(Member member) {
         System.out.println("--- Input Health Metrics ---");
-        System.out.print("Weight: ");
-        double weight = scanner.nextDouble();
-        System.out.print("Height: ");
-        double height = scanner.nextDouble();
-        memberRepository.inputHealthMetrics(member, weight, height);
+        try{
+            System.out.print("Weight: ");
+            double weight = Double.parseDouble(scanner.nextLine().trim());
+            System.out.print("Height: ");
+            double height = Double.parseDouble(scanner.nextLine().trim());
+            memberRepository.inputHealthMetrics(member, weight, height);
+            System.out.println("Health metrics updated.");
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid number entered. Health metrics were not updated.");
+        }
     }
 
     public void schedulePrivateSession(Member member) {
@@ -88,7 +99,7 @@ public class MemberService {
         }
 
         System.out.print("Pick Trainer ID (0 = cancel): ");
-        long trainerId = scanner.nextLong();
+        long trainerId = Long.parseLong(scanner.nextLine().trim());
         if (trainerId == 0) return;
         boolean validTrainer = trainers.stream()
                 .anyMatch(t -> t.getTrainer_id().equals(trainerId));
@@ -98,7 +109,7 @@ public class MemberService {
         }
 
         System.out.print("Pick Room ID (0 = cancel): ");
-        long roomId = scanner.nextLong();
+        long roomId = Long.parseLong(scanner.nextLine().trim());
         if (roomId == 0) return;
         boolean validRoom = rooms.stream()
                 .anyMatch(r -> r.getRoom_id().equals(roomId));
@@ -148,24 +159,28 @@ public class MemberService {
             System.out.println("No available group classes right now.");
             return;
         }
-        System.out.print("Enter session ID to join (0 = cancel): ");
-        long sessionId = scanner.nextLong();
-        if (sessionId == 0) return;
-        Session chosen = available.stream()
-            .filter(s -> s.getSession_id().equals(sessionId))
-            .findFirst()
-            .orElse(null);
-        if (chosen == null) {
-            System.out.println("Invalid choice or class not available.");
-            return;
+        try{
+            System.out.print("Enter session ID to join (0 = cancel): ");
+            long sessionId = Long.parseLong(scanner.nextLine().trim());
+            if (sessionId == 0) return;
+            Session chosen = available.stream()
+                .filter(s -> s.getSession_id().equals(sessionId))
+                .findFirst()
+                .orElse(null);
+            if (chosen == null) {
+                System.out.println("Invalid choice or class not available.");
+                return;
+            }
+            boolean alreadyIn = memberRepository.isMemberEnrolled(member.member_id, sessionId);
+            if (alreadyIn) {
+                System.out.println("You are already registered for this class.");
+                return;
+            }
+            memberRepository.enrollMemberInSession(member.member_id, sessionId);
+            System.out.println("Registered for group class " + sessionId);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid number entered. Registration was not successful.");
         }
-        boolean alreadyIn = memberRepository.isMemberEnrolled(member.member_id, sessionId);
-        if (alreadyIn) {
-            System.out.println("You are already registered for this class.");
-            return;
-        }
-        memberRepository.enrollMemberInSession(member.member_id, sessionId);
-        System.out.println("Registered for group class " + sessionId);
     }
 
     public void updatePersonalInfo(Member member) {
@@ -301,7 +316,6 @@ public class MemberService {
     }
     public Member createMember() {
         System.out.println("Create account selected.");
-        scanner.nextLine();
         System.out.print("Enter your name: ");
         String name = scanner.nextLine();
         System.out.print("Enter your email: ");
