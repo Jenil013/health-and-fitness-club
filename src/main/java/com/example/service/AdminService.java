@@ -1,7 +1,6 @@
 package com.example.service;
 import java.util.List;
 import com.example.entity.Room;
-import com.example.repository.AdminRepository;
 import com.example.entity.Equipment;
 import com.example.entity.Maintenance_Record;
 import com.example.entity.Maintenance_Task;
@@ -11,12 +10,9 @@ import java.util.Scanner;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.List;
-import java.util.Scanner;
 import java.util.Comparator;
 
 import com.example.entity.Admin;
-import com.example.entity.Room;
 import com.example.entity.Trainer;
 import com.example.entity.Session;
 import com.example.repository.AdminRepository;
