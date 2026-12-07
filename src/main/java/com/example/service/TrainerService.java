@@ -40,6 +40,11 @@ public class TrainerService {
     public void viewSchedule(Trainer trainer) {
         System.out.println("--- Viewing Trainer Schedule ---");
         List<Session> sessions = trainerRepository.getSessionsForTrainer(trainer.getTrainer_id());
+
+        if (sessions.isEmpty()) {
+            System.out.println("No upcoming sessions.");
+            return;
+        }
         
         for (Session session : sessions) {
             System.out.println("Session ID: " + session.getSession_id());
@@ -55,7 +60,7 @@ public class TrainerService {
         System.out.println("--- Member Lookup ---");
         System.out.println("Enter member ID (0 = cancel): ");
 
-        long memberId = scanner.nextLong();
+        long memberId = Long.parseLong(scanner.nextLine().trim());
         if (memberId == 0) {
             return;
         }
