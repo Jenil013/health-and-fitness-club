@@ -50,10 +50,10 @@ public class App
                     MemberUser(db);
                     break;
                 case 2:
-                    TrainerUser();
+                    TrainerUser(db);
                     break;
                 case 3:
-                    AdminUser();
+                    AdminUser(db);
                     break;
                 default:
                     System.out.println("Invalid choice. Try again.");
@@ -76,10 +76,10 @@ public class App
                     MemberUser(db);
                     break;
                 case 2:
-                    TrainerUser();
+                    TrainerUser(db);
                     break;
                 case 3:
-                    AdminUser();
+                    AdminUser(db);
                     break;
                 default:
                     System.out.println("Invalid choice. Try again.");
@@ -158,12 +158,12 @@ public class App
             }
         }
     }
-    public static void TrainerUser() {
+    public static void TrainerUser(Database db) {
         System.out.println("Welcome, Trainer!");
         Scanner scanner = INPUT;
         System.out.println("Please login with your trainer ID: ");
         String trainerId = scanner.nextLine();
-        TrainerRepository trainerRepository = new TrainerRepository();
+        TrainerRepository trainerRepository = new TrainerRepository(db);
         TrainerService trainerService = new TrainerService(trainerRepository, scanner);
         Trainer trainer = trainerService.findTrainerById(trainerId);
         if (trainer == null) {
@@ -197,13 +197,13 @@ public class App
             }
         }
     }
-    public static void AdminUser() {
+    public static void AdminUser(Database db) {
         System.out.println("Welcome, Admin!");
         System.out.println("Please login with your admin ID: ");
         Scanner scanner = INPUT;
         String adminId = scanner.nextLine();
-        AdminRepository adminRepository = new AdminRepository();
-        AdminService adminService = new AdminService();
+        AdminRepository adminRepository = new AdminRepository(db);
+        AdminService adminService = new AdminService(adminRepository);
         Admin admin = adminService.findAdminById(adminId);
         if (admin == null) {
             System.out.println("Admin not found.");
@@ -218,8 +218,7 @@ public class App
             System.out.println("4. Update Class Schedules");
             System.out.println("5. Log Equipment Issue");
             System.out.println("6. Track Equipment Repair Status");
-            System.out.println("7. Assign Equipment to Classes/Rooms");
-            System.out.println("8. Associate Equipment with a Room");
+            System.out.println("7. Associate Equipment with a Room");
             System.out.print("Enter your choice (1-8): ");
             if (!scanner.hasNextInt()) {
                 return;
@@ -246,9 +245,6 @@ public class App
                     adminService.trackRepairStatus();
                     break;
                 case 7:
-                    adminService.assignEquipment();
-                    break;
-                case 8:
                     adminService.associateEquipmentWithRoom();
                     break;
                 default:

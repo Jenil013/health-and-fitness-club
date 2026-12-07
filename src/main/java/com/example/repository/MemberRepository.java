@@ -12,14 +12,11 @@ import com.example.entity.Room;
 import com.example.entity.Trainer;
 import com.example.entity.Health_Metric;
 
-public class MemberRepository {
+public class MemberRepository extends Repository{
 
-    private Database db;
-    private final SessionFactory sessionFactory;
-
+    
     public MemberRepository(Database db){
-        this.db = db;
-        sessionFactory = db.getSessionFactory();
+        super(db);
     }
     public void close() {
         sessionFactory.close();

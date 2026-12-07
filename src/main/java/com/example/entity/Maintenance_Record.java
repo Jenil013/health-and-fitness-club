@@ -16,10 +16,10 @@ public class Maintenance_Record {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "maintenance_id")
-    private Long maintenance_id;
+    public Long maintenance_id;
 
     @Column(name = "repair_status", nullable = false)
-    private String repair_status;
+    public String repair_status;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "admin_id", nullable = false)

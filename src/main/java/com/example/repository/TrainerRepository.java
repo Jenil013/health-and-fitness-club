@@ -5,8 +5,6 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 
-import org.hibernate.SessionFactory;
-import org.hibernate.cfg.Configuration;
 import com.example.entity.Session;
 import com.example.entity.Member;
 import com.example.entity.Fitness_Goal;
@@ -15,8 +13,11 @@ import com.example.entity.Trainer;
 import com.example.entity.Trainer_Availability;
 import com.example.entity.Trainer_AvailabilityId;
 
-public class TrainerRepository {
-    private final SessionFactory sessionFactory = new Configuration().configure().buildSessionFactory();
+public class TrainerRepository extends Repository{
+
+public TrainerRepository(Database db){
+    super(db);
+}
 
     public void close() {
         sessionFactory.close();

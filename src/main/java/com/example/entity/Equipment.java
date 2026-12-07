@@ -1,10 +1,13 @@
 package com.example.entity;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -21,4 +24,17 @@ public class Equipment {
 
     @Column(name = "status", nullable = false)
     private String status;
+
+    @ManyToOne
+    @JoinColumn (name = "room_id")
+    private Room associatedRoom;
+
+    public Equipment(){}
+
+    public Room getRoom(){
+        return associatedRoom;
+    }
+    public void setRoom(Room r){
+        associatedRoom = r;
+    }
 }
