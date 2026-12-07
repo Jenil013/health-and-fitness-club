@@ -1,6 +1,22 @@
 package com.example.service;
 
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+
+import com.example.entity.Admin;
+
 public class AdminService {
+
+    private final SessionFactory sessionFactory = new Configuration().configure().buildSessionFactory();
+
+    public void close() {
+        sessionFactory.close();
+    }
+    public Admin findAdminById(String adminId) {
+        try (org.hibernate.Session session = sessionFactory.openSession()) {
+            return session.get(Admin.class, adminId);
+        }
+    }
     
     // Class Management Methods
     public void scheduleClass() {
