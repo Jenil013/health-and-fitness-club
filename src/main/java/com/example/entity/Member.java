@@ -54,6 +54,47 @@ public class Member {
     )
     public Set<Session> sessions = new HashSet<>();
 
+
+    public Member(){//Needed for Hibernate mapping
+
+    }
+
+    public Member(String name, String email, String phone, String gender, LocalDate dob){
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+        this.gender = gender;
+        this.date_of_birth = dob;
+    }
+
+    //Some parts of the code already depend on the setters so I just left them even
+    // though we discussed removing them
+    public void setMember_id(Long member_id) {
+        this.member_id = member_id;
+    }
+
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+
+    public void setDate_of_birth(LocalDate date_of_birth) {
+        this.date_of_birth = date_of_birth;
+    }
     // Getters
     public Long getMember_id() { return member_id; }
     public String getName() { return name; }

@@ -7,13 +7,14 @@ import java.util.List;
 import java.util.Scanner;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
 import com.example.entity.Session;
 import com.example.entity.Trainer;
 import com.example.entity.Room;
-
+import com.example.repository.Database;
 
 public class MemberService {
     private final MemberRepository memberRepository;
@@ -168,8 +169,131 @@ public class MemberService {
         System.out.println("Registered for group class " + sessionId);
     }
 
-    public void updatePersonalInfo() {
+    public void updatePersonalInfo(Member member) {
         // Implementation for updating personal information (address, contact info, etc.)
+        Database db = memberRepository.getDB();
+        Scanner input = new Scanner(System.in);
+        System.out.println("--- Update Personal Information ---");
+        System.out.println("1: Name\n2: Date of birth\n3: Gender(M/F)\n4: Email\n5: Phone\n0: Cancel");
+        System.out.print("Enter option number of field to update: ");
+        int opt = -1;
+        while(opt == -1){
+            try{
+                opt = input.nextInt();
+                input.nextLine(); //Get rid of leftover \n on buffer
+                if(opt < 0 || opt > 5) throw new IllegalArgumentException();
+            }
+            catch(Exception e){
+                System.err.println("Invalid option");
+                opt = -1;
+            }
+        }
+        switch (opt) {
+            case 1:
+                System.out.print("Enter new name: ");
+                String newName = input.nextLine().trim();
+                while(newName.equals("")){
+                    System.err.println("New name cannot be empty.");
+                    System.out.print("Enter new name: ");
+                    newName = input.nextLine().trim();
+                }
+                member.setName(newName);
+                try{
+                    db.update(member);
+                    System.out.println("New name saved successfully");
+                }
+                catch(Throwable e){
+                    System.err.println("Error saving new name.");
+                    e.printStackTrace();
+                }
+                break;
+            case 2:
+                LocalDate new_dob = null;
+                while(new_dob == null){
+                    System.out.print("Enter date of birth (yyyy-mm-dd): ");
+                    String new_dob_string = input.nextLine().trim();
+                    if(new_dob_string.equals("")){
+                        System.out.println("DOB cannot be empty.");
+                        continue;
+                    }
+                    try{
+                        new_dob = LocalDate.parse(new_dob_string);
+                    }
+                    catch(Exception e){
+                        System.out.println("Invalid date format");
+                    }
+                }
+                member.setDate_of_birth(new_dob);
+                try{
+                    db.update(member);
+                    System.out.println("Date of birth saved successfully");
+                }
+                catch(Throwable e){
+                    System.err.println("Error saving new name.");
+                    e.printStackTrace();
+                }
+                
+                break;
+            case 3:
+                System.out.print("Enter gender update (M/F): ");
+                String newGender = input.nextLine().trim();
+                System.out.println("newGender == M: "+newGender.toUpperCase().equals("M"));
+                while(!newGender.toUpperCase().equals("M") && !newGender.toUpperCase().equals("F")){
+                    System.err.println("Gender must be 'M' or 'F'");
+                    System.out.print("Enter gender update (M/F): ");
+                    newGender = input.nextLine().trim();
+                }
+                member.gender = newGender;
+                try{
+                    db.update(member);
+                    System.out.println("New gender saved successfully");
+                }
+                catch(Throwable e){
+                    System.err.println("Error saving new gender.");
+                    e.printStackTrace();
+                }
+                break;
+            case 4:
+                System.out.print("Enter new Email: ");
+                String newEmail = input.nextLine().trim();
+                while(newEmail.equals("")){
+                    System.err.println("New Email cannot be empty.");
+                    System.out.print("Enter new Email: ");
+                    newEmail = input.nextLine().trim();
+                }
+                member.email = newEmail;
+                try{
+                    db.update(member);
+                    System.out.println("New Email saved successfully");
+                }
+                catch(Throwable e){
+                    System.err.println("Error saving new Email.");
+                    e.printStackTrace();
+                }
+                break;
+            case 5:
+                System.out.print("Enter new Phone: ");
+                String newPhone = input.nextLine().trim();
+                while(newPhone.equals("")){
+                    System.err.println("New Phone cannot be empty.");
+                    System.out.print("Enter new Phone: ");
+                    newPhone = input.nextLine().trim();
+                }
+                member.setPhone(newPhone);
+                try{
+                    db.update(member);
+                    System.out.println("New Phone saved successfully");
+                }
+                catch(Throwable e){
+                    System.err.println("Error saving new Phone.");
+                    e.printStackTrace();
+                }
+                break;
+        
+            case 0:
+                break;
+        }
+
     }
 
     public void viewDashboard(Member member) {

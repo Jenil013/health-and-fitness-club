@@ -20,6 +20,9 @@ public class Database {
         
     }
 
+    public SessionFactory getSessionFactory(){
+        return this.sessionFactory;
+    }
     public <T> void createNew(T entity){
         Session session = sessionFactory.openSession();
         Transaction tr = session.beginTransaction();

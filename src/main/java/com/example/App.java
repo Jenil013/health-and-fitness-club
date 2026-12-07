@@ -20,11 +20,44 @@ public class App
 
     public static void main(String[] args)
     {
-        try {
-            Database db = new Database();
-            System.out.println("Database and Hibernate tables initialized");
-        } catch (Throwable e) {
+        Database db;
+        try{
+            db = new Database();
+            if(db != null){
+                System.out.println("Connected to database successfully");
+            }
+        }
+        catch (Throwable e){
+            System.out.println("Could not set up DB");
             e.printStackTrace();
+            return;
+        }
+        
+        System.out.println("Welcome to the Health and Fitness Club Management System!");
+        System.out.println("Please select your user type:");
+        System.out.println("1. Member");
+        System.out.println("2. Trainer");
+        System.out.println("3. Admin");
+        while (true) {
+            System.out.print("Enter your choice (1-3): ");
+            if (!INPUT.hasNextInt()) {
+                break;
+            }
+            int choice = INPUT.nextInt();
+            INPUT.nextLine();
+            switch (choice) {
+                case 1:
+                    MemberUser(db);
+                    break;
+                case 2:
+                    TrainerUser();
+                    break;
+                case 3:
+                    AdminUser();
+                    break;
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
         }
         System.out.println("Welcome to the Health and Fitness Club Management System!");
         System.out.println("Please select your user type:");
@@ -40,7 +73,7 @@ public class App
             INPUT.nextLine();
             switch (choice) {
                 case 1:
-                    MemberUser();
+                    MemberUser(db);
                     break;
                 case 2:
                     TrainerUser();
@@ -54,10 +87,10 @@ public class App
         }
     }
 
-    public static void MemberUser() {
+    public static void MemberUser(Database db) {
         System.out.println("Welcome, Member!");
         Member member = null;
-        MemberRepository memberRepository = new MemberRepository();
+        MemberRepository memberRepository = new MemberRepository(db);
         MemberService memberService = new MemberService(memberRepository, INPUT);
         System.out.print("Log in, or create an account? (1. Log in, 2. Create account): ");
         Scanner scanner = INPUT;
