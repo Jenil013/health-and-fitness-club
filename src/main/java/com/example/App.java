@@ -1,6 +1,5 @@
 package com.example;
 
-import java.time.LocalDate;
 import java.util.Scanner;
 
 import com.example.entity.Admin;
@@ -33,32 +32,6 @@ public class App
             return;
         }
         
-        System.out.println("Welcome to the Health and Fitness Club Management System!");
-        System.out.println("Please select your user type:");
-        System.out.println("1. Member");
-        System.out.println("2. Trainer");
-        System.out.println("3. Admin");
-        while (true) {
-            System.out.print("Enter your choice (1-3): ");
-            if (!INPUT.hasNextInt()) {
-                break;
-            }
-            int choice = INPUT.nextInt();
-            INPUT.nextLine();
-            switch (choice) {
-                case 1:
-                    MemberUser(db);
-                    break;
-                case 2:
-                    TrainerUser(db);
-                    break;
-                case 3:
-                    AdminUser(db);
-                    break;
-                default:
-                    System.out.println("Invalid choice. Try again.");
-            }
-        }
         System.out.println("Welcome to the Health and Fitness Club Management System!");
         System.out.println("Please select your user type:");
         System.out.println("1. Member");
@@ -203,7 +176,7 @@ public class App
         Scanner scanner = INPUT;
         String adminId = scanner.nextLine();
         AdminRepository adminRepository = new AdminRepository(db);
-        AdminService adminService = new AdminService(adminRepository);
+        AdminService adminService = new AdminService(adminRepository, scanner);
         Admin admin = adminService.findAdminById(adminId);
         if (admin == null) {
             System.out.println("Admin not found.");
@@ -217,8 +190,10 @@ public class App
             System.out.println("3. Assign Trainer to a Class");
             System.out.println("4. Update Class Schedules");
             System.out.println("5. Log Equipment Issue");
-            System.out.println("6. Track Equipment Repair Status");
-            System.out.println("7. Associate Equipment with a Room");
+            System.out.println("6. View Equipment Status");
+            System.out.println("7. Assign Repair Task");
+            System.out.println("8. Track Equipment Repair Status");
+            System.out.println("9. Associate Equipment with a Room");
             System.out.print("Enter your choice (1-8): ");
             if (!scanner.hasNextInt()) {
                 return;
@@ -239,12 +214,18 @@ public class App
                     adminService.updateSchedules();
                     break;
                 case 5:
-                    adminService.logIssue();
+                    adminService.logIssue(admin);
                     break;
                 case 6:
-                    adminService.trackRepairStatus();
+                    adminService.viewEquipmentStatus();
                     break;
                 case 7:
+                    adminService.assignRepairTask();
+                    break;
+                case 8:
+                    adminService.trackRepairStatus();
+                    break;
+                case 9:
                     adminService.associateEquipmentWithRoom();
                     break;
                 default:

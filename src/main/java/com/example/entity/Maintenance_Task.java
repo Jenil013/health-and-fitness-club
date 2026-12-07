@@ -23,4 +23,13 @@ public class Maintenance_Task {
 
     @Column (name = "repair_task", nullable = false)
     private String repair_task;
+
+    public Maintenance_Task(){}
+
+    public Maintenance_Task(String repair_task){
+        this.repair_task = repair_task;
+    }
+    public void setMaintenanceRecord(Maintenance_Record mr){
+        this.maintenance_record = mr;
+    }
 }

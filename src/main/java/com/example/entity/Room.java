@@ -7,6 +7,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+
+import java.util.ArrayList;
 import java.util.List;
 @Entity 
 @Table (name = "room")
@@ -15,8 +17,8 @@ public class Room {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long room_id;
 
-    @OneToMany (mappedBy = "associateRoom", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    private List<Equipment> equipment;
+    @OneToMany (mappedBy = "associatedRoom", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private List<Equipment> equipment = new ArrayList<>();
 
     //Getter and Setter for Room
     public Long getRoom_id() {

@@ -1,6 +1,5 @@
 package com.example.entity;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -20,10 +19,10 @@ public class Equipment {
     private Long equipment_id;
 
     @Column(name = "equipment_name", nullable = false)
-    private String equipment_name;
+    public String equipment_name;
 
     @Column(name = "status", nullable = false)
-    private String status;
+    public String status;
 
     @ManyToOne
     @JoinColumn (name = "room_id")
