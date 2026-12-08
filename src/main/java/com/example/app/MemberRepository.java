@@ -3,8 +3,6 @@ package com.example.app;
 import java.util.List;
 import java.time.LocalDateTime;
 
-import org.hibernate.SessionFactory;
-import org.hibernate.cfg.Configuration;
 
 import com.example.models.Admin;
 import com.example.models.Health_Metric;
