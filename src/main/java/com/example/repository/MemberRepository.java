@@ -33,6 +33,15 @@ public class MemberRepository extends Repository{
                     .uniqueResult();
         }
     }
+    public List<Health_Metric> findHealthMetricsByMemberId(Long memberId) {
+        try (org.hibernate.Session session = sessionFactory.openSession()) {
+            return session.createQuery(
+                    "FROM Health_Metric h WHERE h.member.member_id = :id ORDER BY h.health_metric_id DESC",
+                    Health_Metric.class)
+                    .setParameter("id", memberId)
+                    .getResultList();
+        }
+    }
     public Member create(Member member) {
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             session.beginTransaction();
