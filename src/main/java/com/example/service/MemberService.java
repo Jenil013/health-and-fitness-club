@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Scanner;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
@@ -203,7 +202,7 @@ public class MemberService {
     public void updatePersonalInfo(Member member) {
         // Implementation for updating personal information (address, contact info, etc.)
         Database db = memberRepository.getDB();
-        Scanner input = new Scanner(System.in);
+        Scanner input = scanner;
         System.out.println("--- Update Personal Information ---");
         System.out.println("1: Name\n2: Date of birth\n3: Gender(M/F)\n4: Email\n5: Phone\n0: Cancel");
         System.out.print("Enter option number of field to update: ");
