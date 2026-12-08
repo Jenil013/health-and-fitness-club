@@ -8,6 +8,7 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import jakarta.persistence.CascadeType;
 
@@ -45,6 +46,7 @@ public class Member {
     public Fitness_Goal fitnessGoal;
 
     @OneToMany(mappedBy = "member", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @OrderBy("health_metric_id ASC")
     public List<Health_Metric> healthMetrics = new ArrayList<>();
 
     // participates table
