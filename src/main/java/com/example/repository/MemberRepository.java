@@ -211,6 +211,8 @@ public class MemberRepository extends Repository{
             Health_Metric healthMetric = new Health_Metric();
             healthMetric.setWeight(weight);
             healthMetric.setHeight(height);
+            healthMetric.setBody_fat(body_fat);
+            healthMetric.setHeart_rate(heart_rate);
             healthMetric.setMember(existingMember);
             existingMember.healthMetrics.add(healthMetric);
             hibernateSession.persist(healthMetric);
