@@ -29,7 +29,8 @@ public class Maintenance_Task {
     public Maintenance_Task(String repair_task){
         this.repair_task = repair_task;
     }
-    public void setMaintenanceRecord(Maintenance_Record mr){
+    public void setMaintenanceRecord(Maintenance_Record mr, int taskNumber){
         this.maintenance_record = mr;
+        this.id = new MaintenanceTaskId(mr.maintenance_id, taskNumber);
     }
 }

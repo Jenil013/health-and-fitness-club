@@ -358,6 +358,7 @@ public class AdminService {
                 adminRepository.getDB().createNew(mr);
                 adminRepository.getDB().update(eq);
                 System.out.println("Record created successfully");
+                validInfo = true;
 
             }
             catch (Exception e){
@@ -386,9 +387,9 @@ public class AdminService {
         Maintenance_Record mRecord = null;
         do{
             try{
-                System.out.println("Enter ID of record to assign a repair task: ");
-                long recID = inputSc.nextLong();
-                if(recID == 0) break;
+                System.out.println("Enter ID of record to assign a repair task [0 to cancel]: ");
+                long recID = Long.parseLong(inputSc.nextLine().trim());
+                if(recID == 0) return;
                 for(Maintenance_Record mr : records){
                     if(mr.maintenance_id == recID){
                         mRecord = mr;
@@ -406,11 +407,15 @@ public class AdminService {
 
         System.out.println("Enter repair task to be assigned: ");
         String repairTask = inputSc.nextLine().trim();
+        if (repairTask.isEmpty()) {
+            System.out.println("Repair task cannot be empty.");
+            return;
+        }
         Maintenance_Task mt = new Maintenance_Task(repairTask);
         
         mRecord.addTask(mt);
-        
-        adminRepository.getDB().createNew(mt);
+        mRecord.repair_status = "ASSIGNED";
+        // Persist via the record merge so the linked Maintenance_Record is not treated as transient
         adminRepository.getDB().update(mRecord);
         
         System.out.println("Repair Task assigned successfully");
@@ -437,8 +442,8 @@ public class AdminService {
         do{
             try{
                 System.out.println("Enter ID of Repair to Update [0 to cancel]: ");
-                long recID = inputSc.nextLong();
-                if(recID == 0) break;
+                long recID = Long.parseLong(inputSc.nextLine().trim());
+                if(recID == 0) return;
                 for(Maintenance_Record mr : records){
                     if(mr.maintenance_id == recID){
                         mRecord = mr;
@@ -459,8 +464,10 @@ public class AdminService {
         do{
             System.out.println("Enter new repair status [ASSIGNED|IN PROGRESS|COMPLETED]: ");
             newStatus = inputSc.nextLine().trim().toUpperCase();
-            if(newStatus == "ASSIGNED" || newStatus == "IN PROGRESS" || newStatus == "COMPLETED"){
+            if(newStatus.equals("ASSIGNED") || newStatus.equals("IN PROGRESS") || newStatus.equals("COMPLETED")){
                 validStatus = true;
+            } else {
+                System.out.println("Invalid status.");
             }
         }while(!validStatus);
 

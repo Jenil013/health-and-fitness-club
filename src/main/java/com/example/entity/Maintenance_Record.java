@@ -46,7 +46,11 @@ public class Maintenance_Record {
     }
 
     public void addTask(Maintenance_Task mt){
-        mt.setMaintenanceRecord(this);
+        if (maintenance_tasks == null) {
+            maintenance_tasks = new ArrayList<>();
+        }
+        int taskNumber = maintenance_tasks.size() + 1;
+        mt.setMaintenanceRecord(this, taskNumber);
         maintenance_tasks.add(mt);
     }
 
