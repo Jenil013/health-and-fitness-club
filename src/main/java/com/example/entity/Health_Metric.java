@@ -54,6 +54,7 @@ public class Health_Metric {
         this.member = member;
     }
 
+
     // Getters
     public int getHealth_metric_id() { return health_metric_id; }
     public Double getWeight() { return weight; }
