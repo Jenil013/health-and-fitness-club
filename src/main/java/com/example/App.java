@@ -1,6 +1,5 @@
 package com.example;
 
-import java.time.LocalDate;
 import java.util.Scanner;
 
 import com.example.entity.Admin;
@@ -60,10 +59,17 @@ public class App
                 break;
             }
             switch (choice) {
-                case 1: MemberUser(db); break;
-                case 2: TrainerUser(); break;
-                case 3: AdminUser(db); break;
-                default: System.out.println("Invalid choice. Try again.");
+                case 1:
+                    MemberUser(db);
+                    break;
+                case 2:
+                    TrainerUser(db);
+                    break;
+                case 3:
+                    AdminUser(db);
+                    break;
+                default:
+                    System.out.println("Invalid choice. Try again.");
             }
         }
                 
@@ -137,12 +143,12 @@ public class App
             }
         }
     }
-    public static void TrainerUser() {
+    public static void TrainerUser(Database db) {
         System.out.println("Welcome, Trainer!");
         Scanner scanner = INPUT;
         System.out.println("Please login with your trainer ID: ");
         String trainerId = scanner.nextLine();
-        TrainerRepository trainerRepository = new TrainerRepository();
+        TrainerRepository trainerRepository = new TrainerRepository(db);
         TrainerService trainerService = new TrainerService(trainerRepository, scanner);
         Trainer trainer = trainerService.findTrainerById(trainerId);
         if (trainer == null) {
@@ -195,11 +201,12 @@ public class App
             System.out.println("1. Schedule a Class");
             System.out.println("2. Update Class Schedules");
             System.out.println("3. Log Equipment Issue");
-            System.out.println("4. Track Equipment Repair Status");
-            System.out.println("5. Assign Equipment to Classes/Rooms");
-            System.out.println("6. Associate Equipment with a Room");
+            System.out.println("4. View Equipment Status");
+            System.out.println("5. Assign Repair Task");
+            System.out.println("6. Track Equipment Repair Status");
+            System.out.println("7. Associate Equipment with a Room");
             System.out.println("0. Logout");
-            System.out.print("Enter your choice (0-6): ");
+            System.out.print("Enter your choice (0-7): ");
     
             int choice = readChoice();
             switch (choice) {
@@ -213,15 +220,18 @@ public class App
                     adminService.updateSchedules();
                     break;
                 case 3:
-                    adminService.logIssue();
+                    adminService.logIssue(admin);
                     break;
                 case 4:
-                    adminService.trackRepairStatus();
+                    adminService.viewEquipmentStatus();
                     break;
                 case 5:
-                    adminService.assignEquipment();
+                    adminService.assignRepairTask();
                     break;
                 case 6:
+                    adminService.trackRepairStatus();
+                    break;
+                case 7:
                     adminService.associateEquipmentWithRoom();
                     break;
                 default:

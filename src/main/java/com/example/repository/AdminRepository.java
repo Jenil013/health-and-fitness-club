@@ -8,14 +8,11 @@ import com.example.entity.Room;
 import com.example.entity.Session;
 import com.example.entity.Trainer;
 
-import org.hibernate.SessionFactory;
 
-public class AdminRepository {
-
-    private final SessionFactory sessionFactory;
+public class AdminRepository extends Repository{
 
     public AdminRepository(Database db) {
-        this.sessionFactory = db.getSessionFactory();
+        super(db);
     }
 
     public Admin findAdminById(Long adminId) {
