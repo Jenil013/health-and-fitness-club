@@ -1,3 +1,5 @@
+CREATE INDEX IF NOT EXISTS idx_member_email ON member (email);
+
 INSERT INTO admin (name) VALUES ('Admin Alice'), ('Admin Dave');
 INSERT INTO trainer (name) VALUES ('Coach Bob'), ('Coach Carol'), ('Coach Khalid');
 INSERT INTO room DEFAULT VALUES;
