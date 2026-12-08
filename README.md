@@ -12,6 +12,27 @@
 - Navigate to the project's root folder (health-and-fitness-club)
 - Run mvn exec:java
 
+## Implemented Features
+
+### Member Functions
+- User Registration
+- Profile Management
+- Health History
+- Dashboard
+- PT Session Scheduling
+- Group Class Registration
+
+### Trainer Functions
+- Set Availability
+- Schedule View
+- Member Lookup
+
+### Administrative Staff Functions
+- Room Booking 
+- Equipment Maintenance
+- Class Management
+- Billing and Payment
+
 ## Assumptions Made
 - A Member may have multiple personal Trainers
 - A member must have payment record
