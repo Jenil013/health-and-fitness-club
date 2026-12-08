@@ -43,16 +43,32 @@ public class MemberService {
 
     public void inputHealthMetrics(Member member) {
         System.out.println("--- Input Health Metrics ---");
-        try{
-            System.out.print("Weight: ");
-            double weight = Double.parseDouble(scanner.nextLine().trim());
-            System.out.print("Height: ");
-            double height = Double.parseDouble(scanner.nextLine().trim());
-            memberRepository.inputHealthMetrics(member, weight, height);
-            System.out.println("Health metrics updated.");
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid number entered. Health metrics were not updated.");
+        double weight;
+        while (true) {
+            try {
+                System.out.print("Weight: ");
+                weight = Double.parseDouble(scanner.nextLine().trim());
+                if (weight > 0) break;
+                System.out.println("Weight must be greater than 0.");
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid weight. Please enter a number.");
+            }
         }
+
+        double height;
+        while (true) {
+            try {
+                System.out.print("Height: ");
+                height = Double.parseDouble(scanner.nextLine().trim());
+                if (height > 0) break;
+                System.out.println("Height must be greater than 0.");
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid height. Please enter a number.");
+            }
+        }
+
+        memberRepository.inputHealthMetrics(member, weight, height);
+        System.out.println("Health metrics updated.");
     }
 
     public void schedulePrivateSession(Member member) {
@@ -312,9 +328,24 @@ public class MemberService {
     }
 
     public void viewDashboard(Member member) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'viewDashboard'");
+        
+        System.out.println("--- Member Dashboard ---");
+        System.out.printf("Name: %s%n", member.name);
+        System.out.printf("Email: %s%n", member.email);
+        System.out.printf("Phone: %s%n", member.phone);
+        System.out.printf("Gender: %s%n", member.gender);
+        System.out.printf("Date of Birth: %s%n", member.date_of_birth.toString());
+        if (member.fitnessGoal == null) {
+            System.out.println("No fitness goals set.");
+        } else {
+            System.out.printf("Target Weight: %.2f%n", member.fitnessGoal.getTarget_weight());
+            System.out.printf("Target Body Fat: %.2f%n", member.fitnessGoal.getTarget_body_fat());
+        }
+        System.out.printf("Current Weight: %.2f%n", member.healthMetrics.get(member.healthMetrics.size() - 1).getWeight());
+        System.out.printf("Current Body Fat: %.2f%n", member.healthMetrics.get(member.healthMetrics.size() - 1).getBody_fat());
+
     }
+
     public Member createMember() {
         System.out.println("Create account selected.");
         System.out.print("Enter your name: ");
@@ -326,10 +357,11 @@ public class MemberService {
         System.out.print("Enter your gender: ");
         String gender = scanner.nextLine();
         System.out.print("Enter your date of birth (yyyy-MM-dd): ");
-        String dobStr = scanner.nextLine();
+        String dobString = scanner.nextLine();
         LocalDate dob;
+
         try {
-            dob = LocalDate.parse(dobStr);
+            dob = LocalDate.parse(dobString);
         } catch (Exception e) {
             System.out.println("Invalid date format. Please use yyyy-MM-dd.");
             return null;
@@ -341,6 +373,7 @@ public class MemberService {
         member.gender = gender;
         member.date_of_birth = dob;
         memberRepository.create(member);
+        inputHealthMetrics(member);
         return member;
     }
 }

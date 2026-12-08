@@ -12,7 +12,9 @@ import jakarta.persistence.Table;
 import jakarta.persistence.CascadeType;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import jakarta.persistence.Column;
@@ -43,7 +45,7 @@ public class Member {
     public Fitness_Goal fitnessGoal;
 
     @OneToMany(mappedBy = "member", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    public Set<Health_Metric> healthMetrics = new HashSet<>();
+    public List<Health_Metric> healthMetrics = new ArrayList<>();
 
     // participates table
     @ManyToMany
