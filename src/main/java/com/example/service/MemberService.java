@@ -48,7 +48,12 @@ public class MemberService {
             double weight = Double.parseDouble(scanner.nextLine().trim());
             System.out.print("Height: ");
             double height = Double.parseDouble(scanner.nextLine().trim());
-            memberRepository.inputHealthMetrics(member, weight, height);
+            System.out.print("Body Fat: ");
+            double bodyFat = Double.parseDouble(scanner.nextLine().trim());
+            System.out.print("Heart Rate: ");
+            int heartRate = Integer.parseInt(scanner.nextLine().trim());
+
+            memberRepository.inputHealthMetrics(member, weight, height, bodyFat, heartRate);
             System.out.println("Health metrics updated.");
         } catch (NumberFormatException e) {
             System.out.println("Invalid number entered. Health metrics were not updated.");

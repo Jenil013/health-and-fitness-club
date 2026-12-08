@@ -190,6 +190,7 @@ public class MemberRepository {
             if (existingMember.fitnessGoal == null) {
                 existingMember.fitnessGoal = new com.example.entity.Fitness_Goal();
                 existingMember.fitnessGoal.setMember(existingMember);
+                hibernateSession.persist(existingMember.fitnessGoal);
             }
             existingMember.fitnessGoal.setTarget_weight(target_weight);
             existingMember.fitnessGoal.setTarget_body_fat(target_body_fat);
@@ -199,7 +200,7 @@ public class MemberRepository {
     }
 
 
-    public void inputHealthMetrics(Member member, double weight, double height) {
+    public void inputHealthMetrics(Member member, double weight, double height, double bodyFat, int heartRate) {
         try (org.hibernate.Session hibernateSession = sessionFactory.openSession()) {
             hibernateSession.beginTransaction();
 
@@ -212,8 +213,11 @@ public class MemberRepository {
             Health_Metric healthMetric = new Health_Metric();
             healthMetric.setWeight(weight);
             healthMetric.setHeight(height);
+            healthMetric.setBody_fat(bodyFat);
+            healthMetric.setHeart_rate(heartRate);
             healthMetric.setMember(existingMember);
             existingMember.healthMetrics.add(healthMetric);
+            hibernateSession.persist(healthMetric);
 
             hibernateSession.getTransaction().commit();
         }
