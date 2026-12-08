@@ -197,7 +197,8 @@ public class MemberRepository extends Repository{
     }
 
 
-    public void inputHealthMetrics(Member member, double weight, double height, double bodyFat, int heartRate) {
+    public void inputHealthMetrics(Member member, double weight, double height,
+                                   double body_fat, int heart_rate) {
         try (org.hibernate.Session hibernateSession = sessionFactory.openSession()) {
             hibernateSession.beginTransaction();
 
@@ -210,8 +211,8 @@ public class MemberRepository extends Repository{
             Health_Metric healthMetric = new Health_Metric();
             healthMetric.setWeight(weight);
             healthMetric.setHeight(height);
-            healthMetric.setBody_fat(bodyFat);
-            healthMetric.setHeart_rate(heartRate);
+            healthMetric.setBody_fat(body_fat);
+            healthMetric.setHeart_rate(heart_rate);
             healthMetric.setMember(existingMember);
             existingMember.healthMetrics.add(healthMetric);
             hibernateSession.persist(healthMetric);
