@@ -1,22 +1,19 @@
-package com.example.service;
+package com.example.app;
 import java.util.List;
-import com.example.entity.Room;
-import com.example.entity.Equipment;
-import com.example.entity.Maintenance_Record;
-import com.example.entity.Maintenance_Task;
-
 import java.util.Scanner;
+
+import com.example.models.Admin;
+import com.example.models.Equipment;
+import com.example.models.Maintenance_Record;
+import com.example.models.Maintenance_Task;
+import com.example.models.Room;
+import com.example.models.Session;
+import com.example.models.Trainer;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Comparator;
-
-import com.example.entity.Admin;
-import com.example.entity.Trainer;
-import com.example.entity.Session;
-import com.example.repository.AdminRepository;
-import com.example.repository.MemberRepository;
 
 public class AdminService {
 

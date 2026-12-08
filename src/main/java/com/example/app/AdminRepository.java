@@ -1,12 +1,12 @@
-package com.example.repository;
+package com.example.app;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
-import com.example.entity.Admin;
-import com.example.entity.Room;
-import com.example.entity.Session;
-import com.example.entity.Trainer;
+import com.example.models.Admin;
+import com.example.models.Room;
+import com.example.models.Session;
+import com.example.models.Trainer;
 
 
 public class AdminRepository extends Repository{

@@ -1,19 +1,18 @@
-package com.example.service;
-import com.example.entity.Member;
-import com.example.repository.MemberRepository;
-
+package com.example.app;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+
+import com.example.models.Health_Metric;
+import com.example.models.Member;
+import com.example.models.Room;
+import com.example.models.Session;
+import com.example.models.Trainer;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-
-import com.example.entity.Session;
-import com.example.entity.Trainer;
-import com.example.entity.Room;
-import com.example.repository.Database;
 
 public class MemberService {
     private final MemberRepository memberRepository;
@@ -24,23 +23,43 @@ public class MemberService {
         this.scanner = scanner;
     }
 
-    public void updateFitnessGoals(Member member) {
+    public Member updateFitnessGoals(Member member) {
         System.out.println("--- Update Fitness Goals ---");
 
-        try{
-            System.out.print("Target Weight: ");
-            double target_weight = Double.parseDouble(scanner.nextLine().trim());
-            System.out.print("Target Body Fat: ");
-            double target_body_fat = Double.parseDouble(scanner.nextLine().trim());
-
-            memberRepository.updateFitnessGoals(member, target_weight, target_body_fat);
-            System.out.println("Fitness goals updated.");
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid number entered. Fitness goals were not updated.");
+        double target_weight;
+        while (true) {
+            try {
+                System.out.print("Target Weight: ");
+                target_weight = Double.parseDouble(scanner.nextLine().trim());
+                if (target_weight > 0) break;
+                System.out.println("Target weight must be greater than 0.");
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid target weight. Please enter a number.");
+            }
         }
+
+        double target_body_fat;
+        while (true) {
+            try {
+                System.out.print("Target Body Fat (%): ");
+                target_body_fat = Double.parseDouble(scanner.nextLine().trim());
+                if (target_body_fat >= 0 && target_body_fat <= 100) break;
+                System.out.println("Target body fat must be between 0 and 100.");
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid target body fat. Please enter a number.");
+            }
+        }
+
+        memberRepository.updateFitnessGoals(member, target_weight, target_body_fat);
+        System.out.println("Fitness goals updated.");
+        Member refreshedMember = memberRepository.findById(member.member_id);
+        if (refreshedMember == null) {
+            throw new IllegalStateException("Member was not found after updating fitness goals.");
+        }
+        return refreshedMember;
     }
 
-    public void inputHealthMetrics(Member member) {
+    public Member inputHealthMetrics(Member member) {
         System.out.println("--- Input Health Metrics ---");
         double weight;
         while (true) {
@@ -92,6 +111,11 @@ public class MemberService {
 
         memberRepository.inputHealthMetrics(member, weight, height, bodyFat, heartRate);
         System.out.println("Health metrics updated.");
+        Member refreshedMember = memberRepository.findById(member.member_id);
+        if (refreshedMember == null) {
+            throw new IllegalStateException("Member was not found after updating health metrics.");
+        }
+        return refreshedMember;
     }
 
     public void schedulePrivateSession(Member member) {
@@ -351,7 +375,8 @@ public class MemberService {
     }
 
     public void viewDashboard(Member member) {
-        
+        List<Health_Metric> metrics = memberRepository.findHealthMetricsByMemberId(member.member_id);
+
         System.out.println("--- Member Dashboard ---");
         System.out.printf("Name: %s%n", member.name);
         System.out.printf("Email: %s%n", member.email);
@@ -364,8 +389,13 @@ public class MemberService {
             System.out.printf("Target Weight: %.2f%n", member.fitnessGoal.getTarget_weight());
             System.out.printf("Target Body Fat: %.2f%n", member.fitnessGoal.getTarget_body_fat());
         }
-        System.out.printf("Current Weight: %.2f%n", member.healthMetrics.get(member.healthMetrics.size() - 1).getWeight());
-        System.out.printf("Current Body Fat: %.2f%n", member.healthMetrics.get(member.healthMetrics.size() - 1).getBody_fat());
+        if (metrics.isEmpty()) {
+            System.out.println("No health metrics on file.");
+        } else {
+            com.example.models.Health_Metric latestMetric = metrics.get(0);
+            System.out.printf("Current Weight: %.2f%n", latestMetric.getWeight());
+            System.out.printf("Current Body Fat: %.2f%n", latestMetric.getBody_fat());
+        }
 
     }
 
@@ -396,7 +426,6 @@ public class MemberService {
         member.gender = gender;
         member.date_of_birth = dob;
         memberRepository.create(member);
-        inputHealthMetrics(member);
-        return member;
+        return inputHealthMetrics(member);
     }
 }

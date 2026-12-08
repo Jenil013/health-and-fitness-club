@@ -1,4 +1,4 @@
-package com.example.entity;
+package com.example.models;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -7,24 +7,23 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-@Entity
-@Table(name = "admin")
-public class Admin {
+@Entity 
+@Table (name = "trainer")
+public class Trainer {
     
-    @Id
+    @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "admin_id")
-    private Long admin_id;
+    private Long trainer_id;
 
-    @Column(name = "name", nullable = false)
+    @Column (name = "name", nullable = false)
     private String name;
 
-    // Getter and Setter
-    public Long getAdmin_id() {
-        return admin_id;
-    }
-
+    //Getter and Setter for Trainer
     public String getName() {
         return name;
+    }
+
+    public Long getTrainer_id() {
+        return trainer_id;
     }
 }

@@ -1,17 +1,10 @@
-package com.example;
+package com.example.app;
 
 import java.util.Scanner;
 
-import com.example.entity.Admin;
-import com.example.entity.Member;
-import com.example.entity.Trainer;
-import com.example.repository.Database;
-import com.example.repository.MemberRepository;
-import com.example.repository.TrainerRepository;
-import com.example.repository.AdminRepository;
-import com.example.service.AdminService;
-import com.example.service.MemberService;
-import com.example.service.TrainerService;
+import com.example.models.Admin;
+import com.example.models.Member;
+import com.example.models.Trainer;
 
 public class App 
 {
@@ -124,11 +117,11 @@ public class App
                     break;
                 case 2:
                     System.out.println("Update Fitness Goals selected.");
-                    memberService.updateFitnessGoals(member);
+                    member = memberService.updateFitnessGoals(member);
                     break;
                 case 3:
                     System.out.println("Input Health Metrics selected.");
-                    memberService.inputHealthMetrics(member);
+                    member = memberService.inputHealthMetrics(member);
                     break;
                 case 4:
                     System.out.println("Schedule a private session selected.");
