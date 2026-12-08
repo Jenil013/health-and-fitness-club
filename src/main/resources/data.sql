@@ -5,7 +5,7 @@ INSERT INTO trainer (name) VALUES ('Coach Bob'), ('Coach Carol'), ('Coach Khalid
 INSERT INTO room DEFAULT VALUES;
 INSERT INTO room DEFAULT VALUES;
 INSERT INTO room DEFAULT VALUES;
-INSERT INTO equipment (equipment_name, status, room_id) VALUES ('Treadmill', 'OK', 1), ('Bench Press', 'OK', 1), ('Elliptical', 'OK', 2), ('Rowing Machine', 'OK', 3);
+INSERT INTO equipment (equipment_name, status, room_id) VALUES ('Treadmill', 'DAMAGED', 1), ('Bench Press', 'DAMAGED', 1), ('Elliptical', 'OK', 2), ('Rowing Machine', 'OK', 3);
 INSERT INTO member (name, email, phone, gender, date_of_birth) VALUES ('Yash Shah', 'yash@email.com', '613-555-0101', 'M', '2002-04-15'), ('Sara Khan', 'sara@email.com', '613-555-0102', 'F', '2001-09-22'), ('Mike Chen', 'mike@email.com', '613-555-0103', 'M', '1999-12-03');
 INSERT INTO fitness_goal (member_id, target_weight, target_body_fat) SELECT member_id, 75.0, 15.0 FROM member WHERE email = 'yash@email.com';
 INSERT INTO fitness_goal (member_id, target_weight, target_body_fat) SELECT member_id, 60.0, 20.0 FROM member WHERE email = 'sara@email.com';

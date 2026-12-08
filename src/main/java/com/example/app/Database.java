@@ -8,9 +8,44 @@ import org.hibernate.Transaction;
 
 public class Database {
     private SessionFactory sessionFactory;
+
+    // Ensure the maintenance trigger is created
+    private void ensureMaintenanceTrigger() {
+        try (Session session = sessionFactory.openSession()) {
+            session.doWork(conn -> {
+                try (var st = conn.createStatement()) {
+                    st.execute("""
+                        CREATE OR REPLACE FUNCTION set_equipment_ok_when_maintenance_completed()
+                        RETURNS TRIGGER AS $$
+                        BEGIN
+                          IF NEW.repair_status = 'COMPLETED'
+                             AND (OLD.repair_status IS DISTINCT FROM 'COMPLETED') THEN
+                            UPDATE equipment
+                            SET status = 'OK'
+                            WHERE equipment_id = NEW.equipment_id;
+                          END IF;
+                          RETURN NEW;
+                        END;
+                        $$ LANGUAGE plpgsql
+                        """);
+                    st.execute("""
+                        DROP TRIGGER IF EXISTS trg_maintenance_completed_equipment_ok
+                        ON maintenance_record
+                        """);
+                    st.execute("""
+                        CREATE TRIGGER trg_maintenance_completed_equipment_ok
+                        AFTER UPDATE OF repair_status ON maintenance_record
+                        FOR EACH ROW
+                        EXECUTE FUNCTION set_equipment_ok_when_maintenance_completed()
+                        """);
+                }
+            });
+        }
+    }
     public Database() throws ExceptionInInitializerError{
         try{
             this.sessionFactory = new Configuration().configure().buildSessionFactory();
+            ensureMaintenanceTrigger();
         }
         catch (Throwable e){
             System.err.println("Database could not be setup");
