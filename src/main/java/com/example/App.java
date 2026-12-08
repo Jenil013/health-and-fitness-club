@@ -124,11 +124,11 @@ public class App
                     break;
                 case 2:
                     System.out.println("Update Fitness Goals selected.");
-                    memberService.updateFitnessGoals(member);
+                    member = memberService.updateFitnessGoals(member);
                     break;
                 case 3:
                     System.out.println("Input Health Metrics selected.");
-                    memberService.inputHealthMetrics(member);
+                    member = memberService.inputHealthMetrics(member);
                     break;
                 case 4:
                     System.out.println("Schedule a private session selected.");
