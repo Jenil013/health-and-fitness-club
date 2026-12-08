@@ -42,6 +42,14 @@ public class Health_Metric {
         this.weight = weight;
     }
 
+    public void setBody_fat(double body_fat) {
+        this.body_fat = body_fat;
+    }
+
+    public void setHeart_rate(int heart_rate) {
+        this.heart_rate = heart_rate;
+    }
+
     public void setMember(Member member) {
         this.member = member;
     }

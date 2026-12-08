@@ -67,7 +67,31 @@ public class MemberService {
             }
         }
 
-        memberRepository.inputHealthMetrics(member, weight, height);
+        double bodyFat;
+        while (true) {
+            try {
+                System.out.print("Body Fat (%): ");
+                bodyFat = Double.parseDouble(scanner.nextLine().trim());
+                if (bodyFat >= 0 && bodyFat <= 100) break;
+                System.out.println("Body fat must be between 0 and 100.");
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid body fat. Please enter a number.");
+            }
+        }
+
+        int heartRate;
+        while (true) {
+            try {
+                System.out.print("Heart Rate (bpm): ");
+                heartRate = Integer.parseInt(scanner.nextLine().trim());
+                if (heartRate > 0 && heartRate <= 250) break;
+                System.out.println("Heart rate must be between 1 and 250 bpm.");
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid heart rate. Please enter a whole number.");
+            }
+        }
+
+        memberRepository.inputHealthMetrics(member, weight, height, bodyFat, heartRate);
         System.out.println("Health metrics updated.");
     }
 
