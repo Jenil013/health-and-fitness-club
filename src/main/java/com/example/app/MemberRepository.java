@@ -1,4 +1,4 @@
-package com.example.repository;
+package com.example.app;
 
 import java.util.List;
 import java.time.LocalDateTime;
@@ -6,11 +6,11 @@ import java.time.LocalDateTime;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
-import com.example.entity.Admin;
-import com.example.entity.Member;
-import com.example.entity.Room;
-import com.example.entity.Trainer;
-import com.example.entity.Health_Metric;
+import com.example.models.Admin;
+import com.example.models.Health_Metric;
+import com.example.models.Member;
+import com.example.models.Room;
+import com.example.models.Trainer;
 
 public class MemberRepository extends Repository{
 
@@ -62,11 +62,11 @@ public class MemberRepository extends Repository{
     }
 
     // List upcoming group classes.
-    public List<com.example.entity.Session> findUpcomingGroupSessions() {
+    public List<com.example.models.Session> findUpcomingGroupSessions() {
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             return session.createQuery(
                     "FROM Session s JOIN FETCH s.trainer JOIN FETCH s.room WHERE s.session_type = 'GROUP' AND s.start_at > CURRENT_TIMESTAMP",
-                    com.example.entity.Session.class)
+                    com.example.models.Session.class)
                     .getResultList();
         }
     }
@@ -101,8 +101,8 @@ public class MemberRepository extends Repository{
             hibernateSession.beginTransaction();
 
             Member member = hibernateSession.get(Member.class, memberId);
-            com.example.entity.Session clubSession =
-                    hibernateSession.get(com.example.entity.Session.class, sessionId);
+            com.example.models.Session clubSession =
+                    hibernateSession.get(com.example.models.Session.class, sessionId);
 
             if (member == null || clubSession == null) {
                 hibernateSession.getTransaction().rollback();
@@ -165,7 +165,7 @@ public class MemberRepository extends Repository{
                 throw new IllegalArgumentException("Member, trainer, room, or admin not found.");
             }
 
-            com.example.entity.Session clubSession = new com.example.entity.Session();
+            com.example.models.Session clubSession = new com.example.models.Session();
             clubSession.setCapacity(1);
             clubSession.setSession_type("PRIVATE");
             clubSession.setTrainer(trainer);
@@ -194,7 +194,7 @@ public class MemberRepository extends Repository{
             }
 
             if (existingMember.fitnessGoal == null) {
-                existingMember.fitnessGoal = new com.example.entity.Fitness_Goal();
+                existingMember.fitnessGoal = new com.example.models.Fitness_Goal();
                 existingMember.fitnessGoal.setMember(existingMember);
                 hibernateSession.persist(existingMember.fitnessGoal);
             }

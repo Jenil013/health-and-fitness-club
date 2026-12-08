@@ -1,14 +1,13 @@
-package com.example.service;
+package com.example.app;
 
 import java.util.List;
 import java.util.Scanner;
 
-import com.example.entity.Member;
-import com.example.entity.Session;
-import com.example.entity.Trainer;
-import com.example.entity.Fitness_Goal;
-import com.example.entity.Health_Metric;
-import com.example.repository.TrainerRepository;
+import com.example.models.Fitness_Goal;
+import com.example.models.Health_Metric;
+import com.example.models.Member;
+import com.example.models.Session;
+import com.example.models.Trainer;
 
 
 public class TrainerService {

@@ -1,17 +1,17 @@
-package com.example.repository;
+package com.example.app;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 
-import com.example.entity.Session;
-import com.example.entity.Member;
-import com.example.entity.Fitness_Goal;
-import com.example.entity.Health_Metric;
-import com.example.entity.Trainer;
-import com.example.entity.Trainer_Availability;
-import com.example.entity.Trainer_AvailabilityId;
+import com.example.models.Fitness_Goal;
+import com.example.models.Health_Metric;
+import com.example.models.Member;
+import com.example.models.Session;
+import com.example.models.Trainer;
+import com.example.models.Trainer_Availability;
+import com.example.models.Trainer_AvailabilityId;
 
 public class TrainerRepository extends Repository{
 
