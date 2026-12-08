@@ -1,17 +1,10 @@
-package com.example;
+package com.example.app;
 
 import java.util.Scanner;
 
-import com.example.entity.Admin;
-import com.example.entity.Member;
-import com.example.entity.Trainer;
-import com.example.repository.Database;
-import com.example.repository.MemberRepository;
-import com.example.repository.TrainerRepository;
-import com.example.repository.AdminRepository;
-import com.example.service.AdminService;
-import com.example.service.MemberService;
-import com.example.service.TrainerService;
+import com.example.models.Admin;
+import com.example.models.Member;
+import com.example.models.Trainer;
 
 public class App 
 {

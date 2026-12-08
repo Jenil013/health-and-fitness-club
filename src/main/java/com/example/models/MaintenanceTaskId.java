@@ -1,4 +1,4 @@
-package com.example.entity;
+package com.example.models;
 
 import java.io.Serializable;
 import java.util.Objects;

@@ -1,4 +1,4 @@
-package com.example.entity;
+package com.example.models;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;

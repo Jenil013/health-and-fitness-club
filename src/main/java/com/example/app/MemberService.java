@@ -1,20 +1,18 @@
-package com.example.service;
-import com.example.entity.Health_Metric;
-import com.example.entity.Member;
-import com.example.repository.MemberRepository;
-
+package com.example.app;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+
+import com.example.models.Health_Metric;
+import com.example.models.Member;
+import com.example.models.Room;
+import com.example.models.Session;
+import com.example.models.Trainer;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-
-import com.example.entity.Session;
-import com.example.entity.Trainer;
-import com.example.entity.Room;
-import com.example.repository.Database;
 
 public class MemberService {
     private final MemberRepository memberRepository;
@@ -394,7 +392,7 @@ public class MemberService {
         if (metrics.isEmpty()) {
             System.out.println("No health metrics on file.");
         } else {
-            com.example.entity.Health_Metric latestMetric = metrics.get(0);
+            com.example.models.Health_Metric latestMetric = metrics.get(0);
             System.out.printf("Current Weight: %.2f%n", latestMetric.getWeight());
             System.out.printf("Current Body Fat: %.2f%n", latestMetric.getBody_fat());
         }

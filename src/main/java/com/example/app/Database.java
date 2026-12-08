@@ -1,4 +1,4 @@
-package com.example.repository;
+package com.example.app;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
