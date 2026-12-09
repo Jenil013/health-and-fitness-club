@@ -31,7 +31,6 @@
 - Room Booking 
 - Equipment Maintenance
 - Class Management
-- Billing and Payment
 
 ## Assumptions Made
 - A Member may have multiple personal Trainers
@@ -39,5 +38,14 @@
 - Each piece of equipment must be associated with a room
 - Room can have no equipment
 - Each maintenance record has only one repair task
+
+## Requirements Accomplished
+| Item | Executed |
+|---|---|
+| Entities in ER Model | 10 |
+| Relationships in ER Model | 10 |
+| Application Operations | 12 |
+| Mandatory Roles Covered | 3 |
+| View + Trigger + Index | Trigger & Index |
 
 ## Video Link
