@@ -16,7 +16,6 @@
         <mapping class="com.example.models.MaintenanceTaskId"/>
         <mapping class="com.example.models.Equipment"/>
         <mapping class="com.example.models.Member"/>
-        <mapping class="com.example.models.Payment_Record"/>
         <mapping class="com.example.models.Room"/>
         <mapping class="com.example.models.Session"/>
         <mapping class="com.example.models.Trainer_Availability"/>
