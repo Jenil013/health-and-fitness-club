@@ -5,6 +5,7 @@
 - Navigate to src/main/java/resources and copy the `hibernate.cfg.xml.example` file into `hibernate.cfg.xml`. Modify the following property values in the new file: `your_db`, `postgres` (if you have a different user name), and `your_pwd` to reflect the log in credentials of your postgresql database server.
 - a replacement for your_db would be looks something like the following
 -   <property name="hibernate.connection.url">jdbc:postgresql://your_db</property>
+        to this
 -   <property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/health_fitness_club</property>
 
 ### Additional Configuration
