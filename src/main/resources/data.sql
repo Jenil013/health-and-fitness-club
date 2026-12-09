@@ -1,4 +1,4 @@
-CREATE INDEX IF NOT EXISTS idx_member_email ON member (email);
+CREATE UNIQUE INDEX IF NOT EXISTS member_email_key ON member (email);
 
 INSERT INTO admin (name) VALUES ('Admin Alice'), ('Admin Dave');
 INSERT INTO trainer (name) VALUES ('Coach Bob'), ('Coach Carol'), ('Coach Khalid');
