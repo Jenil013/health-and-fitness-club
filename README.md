@@ -49,3 +49,4 @@
 | View + Trigger + Index | Trigger & Index |
 
 ## Video Link
+https://youtu.be/UkavJffoIHU
